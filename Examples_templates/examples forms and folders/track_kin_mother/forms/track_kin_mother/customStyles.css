@@ -1,0 +1,44 @@
+.odk-base {
+    display: inline-block;
+    width:100%;
+}
+
+div.odk-container.container {
+    padding:0;
+    margin-bottom: 14px;
+}
+
+#select_person_inputfield {
+    border:none;
+    font-size: x-small;
+    background-color: transparent;
+    width: 250px;
+}
+
+#select_person_name {
+    color:black;
+}
+
+#divId {
+    width:80%;
+    float:left;
+    clear:left;
+    font-size:x-small;
+}
+
+.selected_person {
+    border-radius: 5px;
+    background-color:lightblue;
+    float: left;
+    width: 100%;
+    padding: 5px;
+}
+
+.btnClearPersonId {
+    text-transform: uppercase;
+
+    height: 24px;
+    width: 100px;
+    font-size: 10px;
+    position: relative;
+}
