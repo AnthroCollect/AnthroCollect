@@ -1,0 +1,254 @@
+{
+  "functions": {
+    "obsdate": {
+      "source": "calculation",
+      "expression": "new Date()",
+      "name": "obsdate"
+    },
+    "track_hh_gco_women_query": {
+      "source": "query",
+      "whereClause": "hh_gco_meeting_nb= ?",
+      "name": "track_hh_gco_women_query"
+    },
+    "track_hh_gco_men_query": {
+      "source": "query",
+      "whereClause": "hh_gco_meeting_nb= ?",
+      "name": "track_hh_gco_men_query"
+    },
+    "age_based_date": {
+      "source": "calculate_sheet",
+      "expression": "\"D:NS, M:NS, Y:\" + (new Date().getFullYear()-data('dob_age_years')).toString()",
+      "name": "age_based_date"
+    },
+    "dob": {
+      "source": "calculate_sheet",
+      "expression": "data('dob_or_age')==1 ? data('tmp_dob') : calculates.age_based_date()",
+      "name": "dob"
+    },
+    "track_gpf_party_size_query": {
+      "source": "query",
+      "whereClause": "hh_id = ?",
+      "name": "track_gpf_party_size_query"
+    },
+    "track_gpf_interaction_query": {
+      "source": "query",
+      "whereClause": "hh_id = ?",
+      "name": "track_gpf_interaction_query"
+    },
+    "p_dob_max": {
+      "source": "calculation",
+      "expression": "calculates.dob_max()",
+      "name": "p_dob_max"
+    },
+    "p_dob_min": {
+      "source": "calculation",
+      "expression": "calculates.dob_min()",
+      "name": "p_dob_min"
+    },
+    "age_based_date_min": {
+      "source": "calculate_sheet",
+      "expression": "\"D:NS, M:NS, Y:\" + (new Date().getFullYear()-data('p_age_years_min')).toString()",
+      "name": "age_based_date_min"
+    },
+    "age_based_date_max": {
+      "source": "calculate_sheet",
+      "expression": "\"D:NS, M:NS, Y:\" + (new Date().getFullYear()-data('p_age_years_max')).toString()",
+      "name": "age_based_date_max"
+    },
+    "dob_min": {
+      "source": "calculate_sheet",
+      "expression": "calculates.age_based_date_min()",
+      "name": "dob_min"
+    },
+    "dob_max": {
+      "source": "calculate_sheet",
+      "expression": "calculates.age_based_date_max()",
+      "name": "dob_max"
+    },
+    "track_res_sleep_mb_query": {
+      "source": "query",
+      "whereClause": "hh_id = ?",
+      "name": "track_res_sleep_mb_query"
+    },
+    "track_res_no_sleep_mb_query": {
+      "source": "query",
+      "whereClause": "hh_id = ?",
+      "name": "track_res_no_sleep_mb_query"
+    },
+    "track_wi_men_perception_query": {
+      "source": "query",
+      "whereClause": "hh_id = ?",
+      "name": "track_wi_men_perception_query"
+    },
+    "track_bond_kopria_query": {
+      "source": "query",
+      "whereClause": "p_id = ?",
+      "name": "track_bond_kopria_query"
+    },
+    "track_bond_dus_query": {
+      "source": "query",
+      "whereClause": "p_id = ?",
+      "name": "track_bond_dus_query"
+    },
+    "track_bond_kuchuro_query": {
+      "source": "query",
+      "whereClause": "p_id = ?",
+      "name": "track_bond_kuchuro_query"
+    },
+    "track_bond_community_query": {
+      "source": "query",
+      "whereClause": "p_id = ?",
+      "name": "track_bond_community_query"
+    },
+    "track_bond_other_query": {
+      "source": "query",
+      "whereClause": "p_id = ?",
+      "name": "track_bond_other_query"
+    },
+    "track_wi_people_query": {
+      "source": "query",
+      "whereClause": "p_id = ?",
+      "name": "track_wi_people_query"
+    },
+    "track_tvl_to_closest_city_query": {
+      "source": "query",
+      "whereClause": "p_id = ?",
+      "name": "track_tvl_to_closest_city_query"
+    },
+    "track_foc_party_size_query": {
+      "source": "query",
+      "whereClause": "p_id = ?",
+      "name": "track_foc_party_size_query"
+    },
+    "track_foc_state_query": {
+      "source": "query",
+      "whereClause": "p_id = ?",
+      "name": "track_foc_state_query"
+    },
+    "track_foc_event_query": {
+      "source": "query",
+      "whereClause": "p_id = ?",
+      "name": "track_foc_event_query"
+    },
+    "track_gft_friend_outgroup_donor_query": {
+      "source": "query",
+      "whereClause": "p_id = ?",
+      "name": "track_gft_friend_outgroup_donor_query"
+    },
+    "track_gft_friend_outgroup_receiver_query": {
+      "source": "query",
+      "whereClause": "p_id = ?",
+      "name": "track_gft_friend_outgroup_receiver_query"
+    },
+    "track_hlt_clinic_people_query": {
+      "source": "query",
+      "whereClause": "p_id = ?",
+      "name": "track_hlt_clinic_people_query"
+    },
+    "track_int_community_query": {
+      "source": "query",
+      "whereClause": "p_id = ?",
+      "name": "track_int_community_query"
+    },
+    "track_int_kopria_query": {
+      "source": "query",
+      "whereClause": "p_id = ?",
+      "name": "track_int_kopria_query"
+    },
+    "track_int_dus_query": {
+      "source": "query",
+      "whereClause": "p_id = ?",
+      "name": "track_int_dus_query"
+    },
+    "track_int_kuchuro_query": {
+      "source": "query",
+      "whereClause": "p_id = ?",
+      "name": "track_int_kuchuro_query"
+    },
+    "track_kin_mother_query": {
+      "source": "query",
+      "whereClause": "p_id = ?",
+      "name": "track_kin_mother_query"
+    },
+    "track_kin_father_query": {
+      "source": "query",
+      "whereClause": "p_id = ?",
+      "name": "track_kin_father_query"
+    },
+    "track_kin_sibling_query": {
+      "source": "query",
+      "whereClause": "p_id = ?",
+      "name": "track_kin_sibling_query"
+    },
+    "track_mrh_current_wife_query": {
+      "source": "query",
+      "whereClause": "p_id = ?",
+      "name": "track_mrh_current_wife_query"
+    },
+    "track_mrh_past_wife_query": {
+      "source": "query",
+      "whereClause": "p_id = ?",
+      "name": "track_mrh_past_wife_query"
+    },
+    "track_mrh_past_husband_query": {
+      "source": "query",
+      "whereClause": "p_id = ?",
+      "name": "track_mrh_past_husband_query"
+    },
+    "track_mrh_children_query": {
+      "source": "query",
+      "whereClause": "p_id = ?",
+      "name": "track_mrh_children_query"
+    },
+    "track_mrh_current_husband_query": {
+      "source": "query",
+      "whereClause": "p_id = ?",
+      "name": "track_mrh_current_husband_query"
+    },
+    "track_p_res_other_houses_query": {
+      "source": "query",
+      "whereClause": "p_id = ?",
+      "name": "track_p_res_other_houses_query"
+    },
+    "track_foc_event_int_id_query": {
+      "source": "query",
+      "whereClause": "p_id = ?",
+      "name": "track_foc_event_int_id_query"
+    },
+    "track_kin_sibling_spouse_query": {
+      "source": "query",
+      "whereClause": "p_kin_sibling_id = ?",
+      "name": "track_kin_sibling_spouse_query"
+    },
+    "p_mrh_children_dob_min": {
+      "source": "calculation",
+      "expression": "calculates.children_dob_min()",
+      "name": "p_mrh_children_dob_min"
+    },
+    "p_mrh_children_dob_max": {
+      "source": "calculation",
+      "expression": "calculates.children_dob_max()",
+      "name": "p_mrh_children_dob_max"
+    },
+    "age_based_min": {
+      "source": "calculate_sheet",
+      "expression": "\"D:NS, M:NS, Y:\" + (new Date().getFullYear()-data('children_min_age')).toString()",
+      "name": "age_based_min"
+    },
+    "age_based_max": {
+      "source": "calculate_sheet",
+      "expression": "\"D:NS, M:NS, Y:\" + (new Date().getFullYear()-data('children_max_age')).toString()",
+      "name": "age_based_max"
+    },
+    "children_dob_min": {
+      "source": "calculate_sheet",
+      "expression": "data('p_mrh_children_dob_known')=='1'? data('p_mrh_tmp_dob') : calculates.age_based_min()",
+      "name": "children_dob_min"
+    },
+    "children_dob_max": {
+      "source": "calculate_sheet",
+      "expression": "data('p_mrh_children_dob_known')=='1'? data('p_mrh_tmp_dob') : calculates.age_based_max()",
+      "name": "children_dob_max"
+    }
+  }
+}

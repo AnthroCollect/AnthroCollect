@@ -1,0 +1,148 @@
+{
+  "type": "SwipeLayout",
+  "options": {
+    "headerTitle": "Past wife",
+    "headerFields": [],
+    "labelLayout": "stacked"
+  },
+  "elements": [
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_past_wife_id",
+          "options": {
+            "readOnly": false
+          }
+        },
+        {
+          "type": "Label",
+          "text": "H.13.a. what was her name?",
+          "html": false
+        },
+        {
+          "type": "Label",
+          "text": "If you cannot find the person, click on clear and next.",
+          "html": false
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_mrh_past_wife_id",
+          "schema": {
+            "not": {
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.13.a.bis. Unable to find the person? Please write their name instead.",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_past_wife_name"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H13.b. Why did the marriage with this past wife ended?",
+          "html": false
+        },
+        {
+          "type": "Label",
+          "text": "(wait for next question if you selected \"Other\")",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_past_wife_end_reason",
+          "options": {
+            "format": "checkbox"
+          }
+        },
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "H.13.b.bis. What is the reason?",
+              "html": false
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/p_mrh_past_wife_end_reason_other"
+            }
+          ],
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_mrh_past_wife_end_reason",
+              "schema": {
+                "contains": {
+                  "const": "other"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.13.c. Do you have any children with this past wife?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_past_wife_children",
+          "options": {
+            "format": "radio"
+          }
+        },
+        {
+          "type": "Label",
+          "text": "H.13.d. How many children do you have with this past wife?",
+          "html": false,
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_mrh_past_wife_children",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_past_wife_children_nb",
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_mrh_past_wife_children",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

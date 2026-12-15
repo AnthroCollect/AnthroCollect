@@ -1,0 +1,610 @@
+{
+  "type": "SwipeLayout",
+  "options": {
+    "headerTitle": "Marital history children",
+    "headerFields": [],
+    "labelLayout": "stacked"
+  },
+  "elements": [
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_children_id",
+          "options": {
+            "readOnly": false
+          }
+        },
+        {
+          "type": "Label",
+          "text": "H.25.a. What is the name of this child?",
+          "html": false
+        },
+        {
+          "type": "Label",
+          "text": "If you cannot find the person, click on clear and next.",
+          "html": false
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_mrh_children_id",
+          "schema": {
+            "not": {
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.25.a.bis. Unable to find the person? Please write their name instead.",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_children_name"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.25.b. What is the sex of this child?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_chlidren_sex",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.25.c. Do you know this child's date of birth?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_children_dob_known",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.25.r. Date of birth:",
+          "html": false,
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_mrh_children_dob_known",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          }
+        },
+        {
+          "type": "Label",
+          "text": "Format MM/DD/YYYY",
+          "html": false,
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_mrh_children_dob_known",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_tmp_dob",
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_mrh_children_dob_known",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_mrh_children_dob_known",
+          "schema": {
+            "not": {
+              "const": "yes"
+            }
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.25.d. What is the minimum age of this child?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/children_min_age"
+        },
+        {
+          "type": "Label",
+          "text": "H.25.e. What is the maximum age of this child?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/children_max_age"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.25.c. Is the birth father of this child your current husband?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_children_husbands",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.25.d. Could you tell us the name of the birth father?",
+          "html": false,
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_mrh_children_husbands",
+              "schema": {
+                "const": "no"
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_children_birth_father_ok",
+          "options": {
+            "format": "radio"
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_mrh_children_husbands",
+              "schema": {
+                "const": "no"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_children_birth_father_id",
+          "options": {
+            "readOnly": false
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_mrh_children_birth_father_ok",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          }
+        },
+        {
+          "type": "Label",
+          "text": "H.25.a. What is the name of the birth father?",
+          "html": false,
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_mrh_children_birth_father_ok",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          }
+        },
+        {
+          "type": "Label",
+          "text": "If you cannot find the person, click on clear and next.",
+          "html": false,
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_mrh_children_birth_father_ok",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_mrh_children_birth_father_id",
+          "schema": {
+            "not": {
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.25.a.bis. Unable to find the person? Please write their name instead.",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_children_birth_father_name"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.25.f. Is this child living in this community now?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_children_live_within_community",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_mrh_children_live_within_community",
+          "schema": {
+            "const": "no"
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.25.g. Why is this child not leaving in the same community as you?",
+          "html": false
+        },
+        {
+          "type": "Label",
+          "text": "(Wait for next question if you selected  'Other')",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_children_left_reason",
+          "options": {
+            "format": "radio"
+          }
+        },
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "H.25.g.bis. What is the other reason?",
+              "html": false
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/p_mrh_children_left_reason_other"
+            }
+          ],
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_mrh_children_left_reason",
+              "schema": {
+                "const": "other"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.25.h. Was this child born in a hospital or clinic?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_children_born_hospital",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.25.i. Did this child ever go to school?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_children_went_school",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.25.j. Is this child currently in school?",
+          "html": false,
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_mrh_children_went_school",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_children_currently_school",
+          "options": {
+            "format": "radio"
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_mrh_children_went_school",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.25.k. What grade is this child currently attending?",
+          "html": false,
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_mrh_children_currently_school",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_children_grade_attended",
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_mrh_children_currently_school",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.25.l. Where does this child attend school?",
+          "html": false,
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_mrh_children_currently_school",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_children_current_school_name",
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_mrh_children_currently_school",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_mrh_children_currently_school",
+          "schema": {
+            "const": "no"
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "H.25.m. What was the highest grade completed by this child?",
+              "html": false,
+              "rule": {
+                "effect": "SHOW",
+                "condition": {
+                  "scope": "#/properties/p_mrh_children_went_school",
+                  "schema": {
+                    "const": "yes"
+                  }
+                }
+              }
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/p_mrh_children_highest_completed_grade",
+              "rule": {
+                "effect": "SHOW",
+                "condition": {
+                  "scope": "#/properties/p_mrh_children_went_school",
+                  "schema": {
+                    "const": "yes"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "H.25.n. Where did this child attend school?",
+              "html": false,
+              "rule": {
+                "effect": "SHOW",
+                "condition": {
+                  "scope": "#/properties/p_mrh_children_went_school",
+                  "schema": {
+                    "const": "yes"
+                  }
+                }
+              }
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/p_mrh_children_past_school_name",
+              "rule": {
+                "effect": "SHOW",
+                "condition": {
+                  "scope": "#/properties/p_mrh_children_went_school",
+                  "schema": {
+                    "const": "yes"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.25.o. Is this child married?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_children_married",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.25.q. If this child is present, take a photograph.",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_children_photo"
+        }
+      ]
+    }
+  ]
+}

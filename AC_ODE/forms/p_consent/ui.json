@@ -1,0 +1,332 @@
+{
+  "type": "SwipeLayout",
+  "options": {
+    "headerTitle": "Consent",
+    "headerFields": [],
+    "labelLayout": "stacked"
+  },
+  "elements": [
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "Visiting: {{data.p_names}}, Date of visit: {{data.obsdate}}",
+          "html": false
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "1. Who is collecting the data?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_consent_researcher",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "2. Who is translating the survey?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_consent_assistant",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "<b>READ AND EXPLAIN CONSENT</b>",
+          "html": true,
+          "options": {
+            "html": true,
+            "format": "html"
+         }
+       },
+       {
+          "type": "Label",
+          "text": "6. Did you read the consent statement to the participant?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_consent_read",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_consent_read",
+          "schema": {
+            "const": "yes"
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "7. Did the participant consent to make the survey?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_consent_yes",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "Do NOT pursue interview :(",
+          "html": false,
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_consent_read",
+              "schema": {
+                "const": "no"
+              }
+            }
+          }
+        },
+        {
+          "type": "Label",
+          "text": "Notes:",
+          "html": false,
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_consent_read",
+              "schema": {
+                "const": "no"
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_consent_no_note",
+          "options": {
+            "multi": true
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_consent_read",
+              "schema": {
+                "const": "no"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "You can pursue interview :)",
+          "html": false,
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_consent_yes",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "8. Photo portrait (update once per year, use PORTRAIT):",
+          "html": false,
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_consent_yes",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_photo_update",
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_consent_yes",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "9. Do you have a new name? Do people call you differently now?",
+          "html": false,
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_consent_yes",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          }
+        },
+        {
+          "type": "Label",
+          "text": "You can also rectify the original name by clicking 'yes'",
+          "html": false,
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_consent_yes",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_name_new",
+          "options": {
+            "format": "radio"
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_consent_yes",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_name_new",
+          "schema": {
+            "const": "yes"
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "10. What is your new name?",
+          "html": false
+        },
+        {
+          "type": "Label",
+          "text": "Enter name and father's name",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_name_update"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "Do NOT pursue interview :(",
+          "html": false,
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_consent_yes",
+              "schema": {
+                "const": "no"
+              }
+            }
+          }
+        },
+        {
+          "type": "Label",
+          "text": "Notes:",
+          "html": false,
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_consent_yes",
+              "schema": {
+                "const": "no"
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_consent_no_note",
+          "options": {
+            "multi": true
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_consent_yes",
+              "schema": {
+                "const": "no"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

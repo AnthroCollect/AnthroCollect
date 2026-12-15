@@ -1,0 +1,60 @@
+{
+  "type": "SwipeLayout",
+  "options": {
+    "headerTitle": "Demographic Event: Person move-out",
+    "headerFields": [],
+    "labelLayout": "stacked"
+  },
+  "elements": [
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "{{data.p_names}} (<span style='color:red;'>{{data.p_name_mother}}</span>/<span style='color:blue;'>{{data.p_name_father}}</span>)\nDate of observation: {{data.obsdate}}",
+          "html": true,
+          "options": {
+            "html": true,
+            "format": "html"
+          }
+        },
+        {
+          "type": "Label",
+          "text": "When did this person move out of the household?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/moveout_date",
+          "options": {
+            "format": "radio"
+          }
+        },
+        {
+          "type": "Label",
+          "text": "Who is collecting the data?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/researcher",
+          "options": {
+            "format": "radio"
+          }
+        },
+        {
+          "type": "Label",
+          "text": "Notes:",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/moveout_notes",
+          "options": {
+            "multi": true
+          }
+        }
+      ]
+    }
+  ]
+}

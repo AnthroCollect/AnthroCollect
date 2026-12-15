@@ -1,0 +1,264 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "obsdate": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Obsdate",
+      "description": "Date and time when this form was started",
+      "readOnly": true
+    },
+    "p_death_researcher": {
+      "type": "string",
+      "title": "Death Researcher",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/researcher_list",
+      "readOnly": false
+    },
+    "p_death_informant": {
+      "type": "string",
+      "format": "select-person",
+      "title": "Death Informant",
+      "description": "Select a person",
+      "readOnly": false
+    },
+    "p_death_informant_name": {
+      "type": "string",
+      "title": "Death Informant Name",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_death_observed": {
+      "type": "string",
+      "title": "Death Observed",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/yesno",
+      "readOnly": false
+    },
+    "p_death_when": {
+      "type": "string",
+      "title": "Death When",
+      "description": "",
+      "$ref": "#/$defs/death_when",
+      "readOnly": false
+    },
+    "p_death_how": {
+      "type": "string",
+      "title": "Death How",
+      "description": "If \"other\" selected, wait for the next question to appear",
+      "$ref": "#/$defs/death_how",
+      "readOnly": false
+    },
+    "p_death_how_other": {
+      "type": "string",
+      "title": "Death How Other",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_death_note": {
+      "type": "string",
+      "title": "Death Note",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "hh_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Id",
+      "description": "",
+      "readOnly": true
+    },
+    "hh_hoh_male": {
+      "type": "string",
+      "title": "Hoh Male",
+      "description": "",
+      "readOnly": true
+    },
+    "hh_hoh_female": {
+      "type": "string",
+      "title": "Hoh Female",
+      "description": "",
+      "readOnly": true
+    },
+    "hh_number": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "title": "Number",
+      "description": "Prefilled from context (non-negative integer or null).",
+      "readOnly": true
+    },
+    "p_id": {
+      "type": "string",
+      "title": "Id",
+      "description": "",
+      "readOnly": true
+    },
+    "p_sex": {
+      "type": "string",
+      "title": "Sex",
+      "description": "Prefilled from context; normalized to string (male/female) before form load.",
+      "readOnly": true
+    },
+    "p_dob": {
+      "type": "string",
+      "title": "Dob",
+      "description": "",
+      "readOnly": true
+    },
+    "p_names": {
+      "type": "string",
+      "title": "Names",
+      "description": "",
+      "readOnly": true
+    },
+    "p_clan": {
+      "type": "string",
+      "title": "Clan",
+      "description": "",
+      "readOnly": true
+    },
+    "p_name_father": {
+      "type": "string",
+      "title": "Name Father",
+      "description": "",
+      "readOnly": true
+    },
+    "p_name_mother": {
+      "type": "string",
+      "title": "Name Mother",
+      "description": "",
+      "readOnly": true
+    },
+    "event_note": {
+      "type": "string",
+      "title": "Event Note",
+      "description": "",
+      "readOnly": true
+    },
+    "p_death_informant_display": {
+      "type": "string",
+      "title": "Death Informant Display",
+      "description": "",
+      "readOnly": true
+    },
+    "p_kin_informant": {
+      "type": "string",
+      "title": "Kin Informant",
+      "description": "",
+      "readOnly": true
+    }
+  },
+  "required": [],
+  "title": "Demographic Event: Person died",
+  "$defs": {
+    "death_when": {
+      "oneOf": [
+        {
+          "const": "today",
+          "title": "Today"
+        },
+        {
+          "const": "yesterday",
+          "title": "Yesterday"
+        },
+        {
+          "const": "last_week",
+          "title": "Last week"
+        },
+        {
+          "const": "2_weeks_ago",
+          "title": "2 weeks ago"
+        },
+        {
+          "const": "within_month",
+          "title": "This month"
+        },
+        {
+          "const": "within_3_months",
+          "title": "Within the past 3 months"
+        },
+        {
+          "const": "within_6_months",
+          "title": "Within the past 6 months"
+        },
+        {
+          "const": "within_1_year",
+          "title": "Within the past year"
+        },
+        {
+          "const": "2_years",
+          "title": "2 years ago"
+        },
+        {
+          "const": "5_years",
+          "title": "5 years ago"
+        },
+        {
+          "const": "10_years",
+          "title": "10 years ago"
+        },
+        {
+          "const": "15_years",
+          "title": "15 years ago"
+        },
+        {
+          "const": "20_years",
+          "title": "20 years ago"
+        },
+        {
+          "const": "more_20_years",
+          "title": "More than 20 years ago"
+        }
+      ]
+    },
+    "death_how": {
+      "oneOf": [
+        {
+          "const": "malaria",
+          "title": "Malaria"
+        },
+        {
+          "const": "respiratory_disease",
+          "title": "Respiratory disease"
+        },
+        {
+          "const": "disease",
+          "title": "Disease"
+        },
+        {
+          "const": "injury",
+          "title": "Injury"
+        },
+        {
+          "const": "killed",
+          "title": "Killed"
+        },
+        {
+          "const": "killed_other_grp",
+          "title": "Killed by another group"
+        },
+        {
+          "const": "giving_birth",
+          "title": "While giving birth"
+        },
+        {
+          "const": "old",
+          "title": "Old"
+        },
+        {
+          "const": "other",
+          "title": "Other"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "type": "SwipeLayout",
+  "options": {
+    "headerTitle": "Kinship",
+    "headerFields": []
+  },
+  "elements": [
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "Visiting: {{data.p_names}}, Date of visit: {{data.obsdate}}",
+          "html": false
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "G.5. Is \"Ego\" giving the information?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_kin_survey_by",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "G.6. What is your name?",
+          "html": false,
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_kin_survey_by",
+              "schema": {
+                "const": "no"
+              }
+            }
+          }
+        },
+        {
+          "type": "Label",
+          "text": "If you cannot find the person, click on clear and next.",
+          "html": false,
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_kin_survey_by",
+              "schema": {
+                "const": "no"
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_kin_informant",
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_kin_survey_by",
+              "schema": {
+                "const": "no"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_kin_survey_by",
+              "schema": {
+                "const": "no"
+              }
+            },
+            {
+              "scope": "#/properties/p_kin_informant",
+              "schema": {
+                "anyOf": [
+                  { "const": null },
+                  { "const": "" },
+                  {
+                    "not": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "G.6.bis. Unable to find the person? Please write their name instead.",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_kin_informant_name"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "G.7. Enter participant's mother information:",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/linked_track_kin_mother"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "G.8. Enter participant's father information:",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/linked_track_kin_father"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "G.9. How many full siblings do you have who are still alive today? (Siblings with whom you share the same birth mother and birth father)",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_kin_sibling_nb"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_kin_sibling_nb",
+          "schema": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "G.10. Enter participant's FULL and LIVING sibling(s) information (total number of sibling is {{data.p_kin_sibling_nb}}).",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/linked_track_kin_sibling"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "G.11. Notes:",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_kin_note_survey"
+        }
+      ]
+    }
+  ]
+}

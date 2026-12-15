@@ -1,0 +1,106 @@
+[
+  {
+    "formType": "de_p_death",
+    "title": "Demographic Event: Person died"
+  },
+  {
+    "formType": "de_p_movein",
+    "title": "Demographic Event: Person move-in"
+  },
+  {
+    "formType": "de_p_moveout",
+    "title": "Demographic Event: Person move-out"
+  },
+  {
+    "formType": "hh_hut",
+    "title": "Structure"
+  },
+  {
+    "formType": "hh_person",
+    "title": "Person"
+  },
+  {
+    "formType": "household",
+    "title": "Household"
+  },
+  {
+    "formType": "p_anthropometrics",
+    "title": "Anthropometrics"
+  },
+  {
+    "formType": "p_close_relationship",
+    "title": "Close Relationship"
+  },
+  {
+    "formType": "p_consent",
+    "title": "Consent"
+  },
+  {
+    "formType": "p_kinship",
+    "title": "Kinship"
+  },
+  {
+    "formType": "p_marital_repro_history",
+    "title": "Marital history"
+  },
+  {
+    "formType": "p_marital_repro_history_update",
+    "title": "Marital history UPDATE"
+  },
+  {
+    "formType": "p_pathway_adulthood",
+    "title": "Pathway Adulthood"
+  },
+  {
+    "formType": "p_payment",
+    "title": "Payment"
+  },
+  {
+    "formType": "p_perceived_social_support",
+    "title": "Per. Social Support"
+  },
+  {
+    "formType": "p_ranking",
+    "title": "Ranking everyone"
+  },
+  {
+    "formType": "p_valued_contribution",
+    "title": "Valued Contribution"
+  },
+  {
+    "formType": "track_kin_father",
+    "title": "track_kin_father"
+  },
+  {
+    "formType": "track_kin_mother",
+    "title": "track_kin_mother"
+  },
+  {
+    "formType": "track_kin_sibling",
+    "title": "track_kin_sibling"
+  },
+  {
+    "formType": "track_kin_sibling_spouse",
+    "title": "track_kin_sibling_spouse"
+  },
+  {
+    "formType": "track_mrh_children",
+    "title": "track_mrh_children"
+  },
+  {
+    "formType": "track_mrh_current_husband",
+    "title": "track_mrh_current_husband"
+  },
+  {
+    "formType": "track_mrh_current_wife",
+    "title": "track_mrh_current_wife"
+  },
+  {
+    "formType": "track_mrh_past_husband",
+    "title": "track_mrh_past_husband"
+  },
+  {
+    "formType": "track_mrh_past_wife",
+    "title": "track_mrh_past_wife"
+  }
+]

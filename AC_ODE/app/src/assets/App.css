@@ -1,0 +1,25 @@
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo_small {
+  height: 4em;
+  padding: 0em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+body {
+  margin:0;
+  font-family: "Roboto","Helvetica","Arial",sans-serif;
+}
+.todo {
+  background-color:yellow;
+}
+.person_photo {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  object-position: top;
+}

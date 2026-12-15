@@ -1,0 +1,72 @@
+{
+  "$schema": "https://ode.dev/schemas/app-config-v1.json",
+  "name": "AnthroCollect",
+  "version": "1.0.0",
+  "navigation": {
+    "tabs": ["Home", "Forms", "Observations", "Sync", "More"]
+  },
+  "theme": {
+    "light": {
+      "primary":        "#C65A3A",
+      "primaryLight":   "#E07A5F",
+      "primaryDark":    "#A04A30",
+      "onPrimary":      "#FFFFFF",
+
+      "secondary":      "#7A6B5D",
+      "secondaryLight": "#A69585",
+      "secondaryDark":  "#524539",
+      "onSecondary":    "#FFFFFF",
+
+      "background":     "#F6F3F1",
+      "surface":        "#FFFFFF",
+      "onBackground":   "#1F1B19",
+      "onSurface":      "#5A524E",
+
+      "error":          "#BA1A1A",
+      "errorLight":     "#FF5449",
+      "errorDark":      "#93000A",
+      "onError":        "#FFFFFF",
+
+      "warning":        "#8C5000",
+      "success":        "#006E26",
+      "info":           "#0061A4",
+
+      "divider":        "#D9D1CC"
+    },
+    "dark": {
+      "primary":        "#E07A5F",
+      "primaryLight":   "#F29A7F",
+      "primaryDark":    "#C65A3A",
+      "onPrimary":      "#1E1A18",
+
+      "secondary":      "#A69585",
+      "secondaryLight": "#CFC7C3",
+      "secondaryDark":  "#7A6B5D",
+      "onSecondary":    "#1E1A18",
+
+      "background":     "#1E1A18",
+      "surface":        "#2A2523",
+      "onBackground":   "#F5F2F0",
+      "onSurface":      "#CFC7C3",
+
+      "error":          "#FF5449",
+      "errorLight":     "#FF897D",
+      "errorDark":      "#BA1A1A",
+      "onError":        "#690005",
+
+      "warning":        "#FFB77C",
+      "success":        "#6CDB6C",
+      "info":           "#A0CAFF",
+
+      "divider":        "#4A423E"
+    }
+  },
+  "observationIndexes": [
+    { "key": "p_id", "path": "$.p_id", "formTypes": ["*"] },
+    { "key": "hh_id", "path": "$.hh_id", "formTypes": ["*"] },
+    { "key": "hh_village_name", "path": "$.hh_village_name", "formTypes": ["household"] },
+    { "key": "village", "path": "$.village", "formTypes": ["hh_person"] },
+    { "key": "p_hh_res_validation", "path": "$.p_hh_res_validation", "formTypes": ["hh_person"] },
+    { "key": "sex", "path": "$.sex", "formTypes": ["hh_person"] }
+  ]
+}

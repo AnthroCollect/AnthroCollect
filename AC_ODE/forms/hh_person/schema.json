@@ -1,0 +1,367 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "obsdate": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Obsdate",
+      "description": "Date and time when this form was started",
+      "readOnly": true
+    },
+    "p_researcher_name": {
+      "type": "string",
+      "title": "Researcher Name",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/researcher_list",
+      "readOnly": false
+    },
+    "p_assistant_name": {
+      "type": "string",
+      "title": "Assistant Name",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/assistant_list",
+      "readOnly": false
+    },
+    "p_consent_read": {
+      "type": "string",
+      "title": "Consent Read",
+      "description": "",
+      "$ref": "#/$defs/yesno1",
+      "readOnly": false
+    },
+    "p_consent_yes": {
+      "type": "string",
+      "title": "Consent Yes",
+      "description": "",
+      "$ref": "#/$defs/yesno1",
+      "readOnly": false
+    },
+    "names": {
+      "type": "string",
+      "title": "Names",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "names_other": {
+      "type": "string",
+      "title": "Names Other",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "sex": {
+      "type": "string",
+      "title": "Sex",
+      "description": "",
+      "$ref": "#/$defs/mf",
+      "readOnly": false
+    },
+    "p_tribe": {
+      "type": "string",
+      "title": "Tribe",
+      "description": "",
+      "$ref": "#/$defs/group",
+      "readOnly": false
+    },
+    "p_tribe_other": {
+      "type": "string",
+      "title": "Tribe Other",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_hh_res_validation": {
+      "type": "string",
+      "title": "Hh Res Validation",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/villages",
+      "readOnly": false
+    },
+    "p_generation_set": {
+      "type": "string",
+      "title": "Generation Set",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "clan": {
+      "type": "string",
+      "title": "Clan",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_sub_clan": {
+      "type": "string",
+      "title": "Sub Clan",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "name_mother": {
+      "type": "string",
+      "title": "Name Mother",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "name_father": {
+      "type": "string",
+      "title": "Name Father",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_village_birth": {
+      "type": "string",
+      "title": "Village Birth",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_distance_birth_place": {
+      "type": "string",
+      "title": "Distance Birth Place",
+      "description": "",
+      "$ref": "#/$defs/birth_distance",
+      "readOnly": false
+    },
+    "p_age_participant_estimate": {
+      "type": "integer",
+      "title": "Age Participant Estimate",
+      "description": "",
+      "minimum": 0,
+      "readOnly": false
+    },
+    "p_age_years_min": {
+      "type": "integer",
+      "title": "Age Years Min",
+      "description": "",
+      "minimum": 0,
+      "readOnly": false
+    },
+    "p_age_years_max": {
+      "type": "integer",
+      "title": "Age Years Max",
+      "description": "",
+      "minimum": 0,
+      "readOnly": false
+    },
+    "p_dob_max": {
+      "type": "string",
+      "title": "Dob Max",
+      "description": "",
+      "readOnly": true
+    },
+    "p_dob_min": {
+      "type": "string",
+      "title": "Dob Min",
+      "description": "",
+      "readOnly": true
+    },
+    "dob": {
+      "type": "string",
+      "title": "Dob",
+      "description": "",
+      "readOnly": true
+    },
+    "photo": {
+      "type": "object",
+      "format": "photo",
+      "title": "Photo",
+      "description": "Take a PORTRAIT picture",
+      "readOnly": false
+    },
+    "photo_standing": {
+      "type": "object",
+      "format": "photo",
+      "title": "Photo Standing",
+      "description": "Take a PORTRAIT picture",
+      "readOnly": false
+    },
+    "p_note_survey": {
+      "type": "string",
+      "title": "Note Survey",
+      "description": "",
+      "maxLength": 2000,
+      "readOnly": false
+    },
+    "p_num": {
+      "type": "string",
+      "title": "Num",
+      "description": "",
+      "readOnly": true
+    },
+    "p_assisant_name": {
+      "type": "string",
+      "title": "Assisant Name",
+      "description": "",
+      "readOnly": true
+    },
+    "village": {
+      "type": "string",
+      "title": "Village",
+      "description": "",
+      "readOnly": true
+    },
+    "hh_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Id",
+      "readOnly": true
+    },
+    "hh_number": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "title": "Number",
+      "readOnly": true
+    },
+    "hh_hoh_male": {
+      "type": "string",
+      "title": "Hoh Male",
+      "description": "",
+      "readOnly": true
+    },
+    "hh_hoh_female": {
+      "type": "string",
+      "title": "Hoh Female",
+      "description": "",
+      "readOnly": true
+    },
+    "other_clan": {
+      "type": "string",
+      "title": "Other Clan",
+      "description": "",
+      "readOnly": true
+    },
+    "obsdate_display": {
+      "type": "string",
+      "title": "Obsdate Display",
+      "description": "",
+      "readOnly": true
+    },
+    "p_consent_display": {
+      "type": "string",
+      "title": "Consent Display",
+      "description": "",
+      "readOnly": true
+    }
+  },
+  "required": [
+    "p_consent_read"
+  ],
+  "title": "Person",
+  "$defs": {
+    "yesno1": {
+      "oneOf": [
+        {
+          "const": "yes",
+          "title": "Yes"
+        },
+        {
+          "const": "no",
+          "title": "No"
+        }
+      ]
+    },
+    "mf": {
+      "oneOf": [
+        {
+          "const": "male",
+          "title": "Man"
+        },
+        {
+          "const": "female",
+          "title": "Woman"
+        }
+      ]
+    },
+    "group": {
+      "oneOf": [
+        {
+          "const": "group1",
+          "title": "Group 1"
+        },
+        {
+          "const": "group2",
+          "title": "Group 2"
+        },
+        {
+          "const": "group3",
+          "title": "Group 3"
+        },
+        {
+          "const": "other",
+          "title": "Other"
+        }
+      ]
+    },
+    "birth_distance": {
+      "oneOf": [
+        {
+          "const": "here",
+          "title": "Here"
+        },
+        {
+          "const": "15_30min",
+          "title": "15-30 minutes walk"
+        },
+        {
+          "const": "30_1h",
+          "title": "30 minutes to 1 hour walk"
+        },
+        {
+          "const": "1h",
+          "title": "1 hour walk"
+        },
+        {
+          "const": "1_3h",
+          "title": "1 to 3 hour walk"
+        },
+        {
+          "const": "3_6h",
+          "title": "3 to 6 hour walk"
+        },
+        {
+          "const": "1day",
+          "title": "1 days walk"
+        },
+        {
+          "const": "2day",
+          "title": "2 days walk"
+        },
+        {
+          "const": "2_5days",
+          "title": "2 to 5 days walk"
+        },
+        {
+          "const": "5days_more",
+          "title": "More than 5 days walk"
+        }
+      ]
+    }
+  },
+  "if": {
+    "properties": {
+      "p_consent_read": {
+        "const": "yes"
+      }
+    },
+    "required": [
+      "p_consent_read"
+    ]
+  },
+  "then": {
+    "required": [
+      "p_consent_read",
+      "p_consent_yes"
+    ]
+  }
+}

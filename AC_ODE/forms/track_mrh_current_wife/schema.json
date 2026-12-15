@@ -1,0 +1,80 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "p_mrh_current_wife_id": {
+      "type": "string",
+      "format": "select-person",
+      "title": "Mrh Current Wife Id",
+      "description": "Select a person",
+      "readOnly": false
+    },
+    "p_mrh_current_wife_name": {
+      "type": "string",
+      "title": "Mrh Current Wife Name",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_mrh_current_wife_living_situation": {
+      "type": "string",
+      "title": "Mrh Current Wife Living Situation",
+      "description": "",
+      "$ref": "#/$defs/living_situation",
+      "readOnly": false
+    },
+    "p_mrh_current_wife_number": {
+      "type": "integer",
+      "title": "Mrh Current Wife Number",
+      "description": "",
+      "minimum": 0,
+      "readOnly": false
+    },
+    "p_mrh_current_wife_children": {
+      "type": "string",
+      "title": "Mrh Current Wife Children",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/yesno",
+      "readOnly": false
+    },
+    "p_mrh_current_wife_children_nb": {
+      "type": "integer",
+      "title": "Mrh Current Wife Children Nb",
+      "description": "",
+      "minimum": 0,
+      "readOnly": false
+    },
+    "p_id": {
+      "type": "string",
+      "title": "Id",
+      "description": "",
+      "readOnly": true
+    },
+    "p_mrh_current_wife_display": {
+      "type": "string",
+      "title": "Mrh Current Wife Display",
+      "description": "",
+      "readOnly": true
+    }
+  },
+  "required": [],
+  "title": "track_mrh_current_wife",
+  "$defs": {
+    "living_situation": {
+      "oneOf": [
+        {
+          "const": "not_yet",
+          "title": "Do not live together yet (engaged)"
+        },
+        {
+          "const": "living_together",
+          "title": "Living together"
+        },
+        {
+          "const": "living_separately",
+          "title": "Living separately"
+        }
+      ]
+    }
+  }
+}

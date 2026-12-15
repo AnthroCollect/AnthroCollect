@@ -1,0 +1,995 @@
+{
+  "type": "SwipeLayout",
+  "options": {
+    "headerTitle": "Marital history",
+    "headerFields": [
+      "p_mrh_number_wife_husband"
+    ],
+    "labelLayout": "stacked"
+  },
+  "elements": [
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "Visiting: {{data.p_names}}, Date of visit: {{data.obsdate}}",
+          "html": false
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "G.5. Is \"Ego\" giving the information?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_survey_by",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "G.6. What is your name?",
+          "html": false,
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_mrh_survey_by",
+              "schema": {
+                "const": "no"
+              }
+            }
+          }
+        },
+        {
+          "type": "Label",
+          "text": "If you cannot find the person, click on clear and next.",
+          "html": false,
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_mrh_survey_by",
+              "schema": {
+                "const": "no"
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_informant",
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_mrh_survey_by",
+              "schema": {
+                "const": "no"
+              }
+            }
+          }
+        }
+      ]
+    },
+{
+  "type": "VerticalLayout",
+  "rule": {
+    "effect": "SHOW",
+    "condition": {
+      "type": "AND",
+      "conditions": [
+        {
+          "scope": "#/properties/p_mrh_survey_by",
+          "schema": { "const": "no" }
+        },
+        {
+          "scope": "#/properties/p_mrh_informant",
+          "schema": {
+            "anyOf": [
+              { "const": null },
+              { "const": "" },
+              { "not": { "type": "string", "minLength": 1 } }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "elements": [
+    {
+      "type": "Label",
+      "text": "G.6.bis. Unable to find the person? Please write their name instead.",
+      "html": false
+    },
+    {
+      "type": "Control",
+      "scope": "#/properties/p_mrh_informant_name"
+    }
+  ]
+},
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.7. Is \"Ego\" a man or a woman?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_sex_indiv",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.8. What is your marital status?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_marital_status_indiv",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_sex_indiv",
+              "schema": {
+                "const": "male"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_marital_status_indiv",
+              "schema": {
+                "const": "married"
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.9. How many wife do you currently have?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_wife_nb"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_sex_indiv",
+              "schema": {
+                "const": "male"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_marital_status_indiv",
+              "schema": {
+                "const": "married"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_wife_nb",
+              "schema": {
+                "minimum": 1
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.10. Enter information about each current wife (total number: {{data.p_mrh_wife_nb}}):",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/linked_track_mrh_current_wife"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_sex_indiv",
+              "schema": {
+                "const": "male"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_marital_status_indiv",
+              "schema": {
+                "const": "married"
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.11 Were there any other women you were married to that you're not married to now?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_past_wife",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_sex_indiv",
+              "schema": {
+                "const": "male"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_marital_status_indiv",
+              "schema": {
+                "const": "married"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_past_wife",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.12. How many women did you used to be married to?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_past_wife_nb"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_sex_indiv",
+              "schema": {
+                "const": "male"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_marital_status_indiv",
+              "schema": {
+                "enum": [
+                  "divorced",
+                  "widowed"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.12. How many women did you used to be married to?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_past_wife_nb"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_sex_indiv",
+              "schema": {
+                "const": "male"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_past_wife_nb",
+              "schema": {
+                "minimum": 1
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.13. Enter information about each past wife (total number: {{data.p_mrh_past_wife_nb}}):",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/linked_track_mrh_past_wife"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_sex_indiv",
+              "schema": {
+                "const": "female"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_marital_status_indiv",
+              "schema": {
+                "const": "married"
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.14. What is your husband's name?",
+          "html": false
+        },
+        {
+          "type": "Label",
+          "text": "If you cannot find the person, click on clear and next.",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_husband_id",
+          "options": {
+            "readOnly": false
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_sex_indiv",
+              "schema": {
+                "const": "female"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_marital_status_indiv",
+              "schema": {
+                "const": "married"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_husband_id",
+              "schema": {
+                "anyOf": [
+                  {
+                    "const": null
+                  },
+                  {
+                    "const": ""
+                  },
+                  {
+                    "not": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.14.bis. Unable to find the person? Please write their name instead.",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_husband_name"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_sex_indiv",
+              "schema": {
+                "const": "female"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_marital_status_indiv",
+              "schema": {
+                "const": "married"
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.15. Is your husband alive now?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_husband_alive",
+          "options": {
+            "format": "radio"
+          }
+        },
+        {
+          "type": "Label",
+          "text": "H.16. How many wives does/did your husband have?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_number_wife_husband"
+        },
+        {
+          "type": "Label",
+          "text": "H.17. Which wife are/were you?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_number_marriage"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_sex_indiv",
+              "schema": {
+                "const": "female"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_marital_status_indiv",
+              "schema": {
+                "const": "married"
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "VerticalLayout",
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_mrh_husband_alive",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          },
+          "elements": [
+            {
+              "type": "Label",
+              "text": "H.19. Do you currently live with your husband?",
+              "html": false
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/p_mrh_husband_live",
+              "options": {
+                "format": "radio"
+              }
+            }
+          ]
+        },
+        {
+          "type": "VerticalLayout",
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_mrh_husband_alive",
+              "schema": {
+                "not": {
+                  "const": "yes"
+                }
+              }
+            }
+          },
+          "elements": [
+            {
+              "type": "Label",
+              "text": "H.18. Did you live with your past husband?",
+              "html": false
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/p_mrh_husband_live_past",
+              "options": {
+                "format": "radio"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_sex_indiv",
+              "schema": {
+                "const": "female"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_marital_status_indiv",
+              "schema": {
+                "const": "married"
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.20. Have you been married before?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_married_before",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_sex_indiv",
+              "schema": {
+                "const": "female"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_marital_status_indiv",
+              "schema": {
+                "const": "married"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_married_before",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.21. How many times were you married before?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_past_husband_nb"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_sex_indiv",
+              "schema": {
+                "const": "female"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_marital_status_indiv",
+              "schema": {
+                "enum": [
+                  "widowed",
+                  "divorced"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.21. How many times were you married before?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_past_husband_nb"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_sex_indiv",
+              "schema": {
+                "const": "female"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_past_husband_nb",
+              "schema": {
+                "minimum": 1
+ 		}
+              },
+              {
+          "type": "OR",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_married_before",
+              "schema": { "const": "yes" }
+            },
+            {
+              "scope": "#/properties/p_mrh_marital_status_indiv",
+              "schema": {
+                "enum": ["widowed", "divorced"]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.22. Enter information about each past husband (total number: {{data.p_mrh_past_husband_nb}}):",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/linked_track_mrh_past_husband"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_mrh_sex_indiv",
+          "schema": {
+            "const": "female"
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.23. How many children have you given birth to? (This includes children who have died.)",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_children_nb"
+        }
+      ]
+    },
+    {
+  "type": "VerticalLayout",
+  "rule": {
+    "effect": "SHOW",
+    "condition": {
+      "type": "AND",
+      "conditions": [
+        {
+          "scope": "#/properties/p_mrh_sex_indiv",
+          "schema": { "const": "female" }
+        },
+        {
+          "scope": "#/properties/p_mrh_children_nb",
+          "schema": { "minimum": 1 }
+        }
+      ]
+    }
+  },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.24. How many of your children are alive now?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_children_alive"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_sex_indiv",
+              "schema": {
+                "const": "female"
+              }
+            },
+	   {
+          "scope": "#/properties/p_mrh_children_nb",
+          "schema": { "minimum": 1 }
+           },
+            {
+              "scope": "#/properties/p_mrh_children_alive",
+              "schema": {
+                "minimum": 1
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.25. Enter information about each living child (total number: {{data.p_mrh_children_alive}}):",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/linked_track_mrh_children"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_mrh_sex_indiv",
+          "schema": {
+            "const": "female"
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.26. Have you ever used any form of birth control, like medicine from the clinic, an implant, or special foods or plants to prevent pregnancy?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_birth_control_used",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_sex_indiv",
+              "schema": {
+                "const": "female"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_birth_control_used",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.27. What types of birth control have you used?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_birth_control_used_type",
+          "options": {
+            "format": "checkbox"
+          }
+        },
+        {
+          "type": "Label",
+          "text": "H.28. If 'other' selected, enter the other birth control type(s):",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_birth_control_other"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_sex_indiv",
+              "schema": {
+                "const": "female"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_birth_control_used",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.29. Why have you been using a form of birth control?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_birth_control_reason",
+          "options": {
+            "format": "checkbox"
+          }
+        },
+        {
+          "type": "Label",
+          "text": "H.30. If 'other' selected, enter other reason(s):",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_birth_control_reason_other"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "H.31. Notes:",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_note_survey",
+          "options": {
+            "multi": true
+          }
+        }
+      ]
+    }
+  ]
+}

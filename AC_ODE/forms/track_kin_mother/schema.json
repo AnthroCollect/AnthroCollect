@@ -1,0 +1,197 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "p_kin_mother_id": {
+      "type": "string",
+      "format": "select-person",
+      "title": "Kin Mother Id",
+      "description": "Select a person",
+      "readOnly": false
+    },
+    "p_kin_mother_name": {
+      "type": "string",
+      "title": "Kin Mother Name",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_kin_mother_alive": {
+      "type": "string",
+      "title": "Kin Mother Alive",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/yesno",
+      "readOnly": false
+    },
+    "p_kin_mother_ethnicity": {
+      "type": "string",
+      "title": "Kin Mother Ethnicity",
+      "description": "(wait for the next question if you selected 'other')",
+      "$ref": "#/$defs/group",
+      "readOnly": false
+    },
+    "p_kin_mother_ethnicity_other": {
+      "type": "string",
+      "title": "Kin Mother Ethnicity Other",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_kin_mother_born": {
+      "type": "string",
+      "title": "Kin Mother Born",
+      "description": "(wait for the next question if you selected 'other')",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/villages",
+      "readOnly": false
+    },
+    "p_kin_mother_born_other": {
+      "type": "string",
+      "title": "Kin Mother Born Other",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_kin_mother_living_place": {
+      "type": "string",
+      "title": "Kin Mother Living Place",
+      "description": "(wait for the next question if you selected 'other')",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/villages",
+      "readOnly": false
+    },
+    "p_kin_mother_living_place_other": {
+      "type": "string",
+      "title": "Kin Mother Living Place Other",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_kin_mothers_mother": {
+      "type": "string",
+      "title": "Kin Mothers Mother",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_kin_mothers_mother_ethnicity": {
+      "type": "string",
+      "title": "Kin Mothers Mother Ethnicity",
+      "description": "(wait for the next question if you selected 'other')",
+      "$ref": "#/$defs/group",
+      "readOnly": false
+    },
+    "p_kin_mothers_mother_ethnicity_other": {
+      "type": "string",
+      "title": "Kin Mothers Mother Ethnicity Other",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_kin_mothers_father": {
+      "type": "string",
+      "title": "Kin Mothers Father",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_kin_mothers_father_ethnicity": {
+      "type": "string",
+      "title": "Kin Mothers Father Ethnicity",
+      "description": "(wait for the next question if you selected 'other')",
+      "$ref": "#/$defs/group",
+      "readOnly": false
+    },
+    "p_kin_mothers_father_ethnicity_other": {
+      "type": "string",
+      "title": "Kin Mothers Father Ethnicity Other",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_id": {
+      "type": "string",
+      "title": "Id",
+      "description": "",
+      "readOnly": true
+    },
+    "p_names": {
+      "type": "string",
+      "title": "Names",
+      "description": "",
+      "readOnly": true
+    },
+    "p_kin_mother_display": {
+      "type": "string",
+      "title": "Kin Mother Display",
+      "description": "",
+      "readOnly": true
+    }
+  },
+  "required": [],
+  "title": "track_kin_mother",
+  "$defs": {
+    "group": {
+      "oneOf": [
+        {
+          "const": "ari",
+          "title": "Ari"
+        },
+        {
+          "const": "arbore",
+          "title": "Arbore"
+        },
+        {
+          "const": "banna",
+          "title": "Banna"
+        },
+        {
+          "const": "bashada",
+          "title": "Bashada"
+        },
+        {
+          "const": "bodi",
+          "title": "Bodi"
+        },
+        {
+          "const": "dassanetech",
+          "title": "Dassanetch"
+        },
+        {
+          "const": "gabre",
+          "title": "Gabre"
+        },
+        {
+          "const": "hamar",
+          "title": "Hamar"
+        },
+        {
+          "const": "kara",
+          "title": "Kara"
+        },
+        {
+          "const": "kwegu",
+          "title": "Kwegu"
+        },
+        {
+          "const": "mursi",
+          "title": "Mursi"
+        },
+        {
+          "const": "nyangatom",
+          "title": "Nyangatom"
+        },
+        {
+          "const": "surma",
+          "title": "Surma"
+        },
+        {
+          "const": "turkana",
+          "title": "Turkana"
+        },
+        {
+          "const": "other",
+          "title": "Other"
+        }
+      ]
+    }
+  }
+}

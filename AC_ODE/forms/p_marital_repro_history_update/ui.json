@@ -1,0 +1,1381 @@
+{
+  "type": "SwipeLayout",
+  "options": {
+    "headerTitle": "Marital history UPDATE",
+    "headerFields": [],
+    "labelLayout": "stacked"
+  },
+  "elements": [
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "Visiting: {{data.p_names}}, Date of visit: {{data.obsdate}}",
+          "html": false
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "Are they a man or a woman?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_up_sex",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_mrh_up_sex",
+          "schema": {
+            "const": "male"
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "What were their previous marital status?",
+          "html": false
+        },
+        {
+          "type": "Label",
+          "text": "See on person screen",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_up_previous_status",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_up_sex",
+              "schema": {
+                "const": "male"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_previous_status",
+              "schema": {
+                "const": "married"
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "Since our last interview, did you marry a new wife/wives or lost any wife/wives?",
+              "html": false
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/p_mrh_up_still_married_men",
+              "options": {
+                "format": "radio"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_up_sex",
+              "schema": {
+                "const": "male"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_previous_status",
+              "schema": {
+                "const": "married"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_still_married_men",
+              "schema": {
+                "enum": [
+                  "lost_wife",
+                  "new_lost_wife"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "Tell us about each wife you lost since our last interview:",
+              "html": false
+            },
+            {
+              "type": "Label",
+              "text": "Enter information for each NEW past wife",
+              "html": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_up_sex",
+              "schema": {
+                "const": "male"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_previous_status",
+              "schema": {
+                "const": "married"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_still_married_men",
+              "schema": {
+                "enum": [
+                  "lost_wife",
+                  "new_lost_wife"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/linked_track_mrh_past_wife"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_up_sex",
+              "schema": {
+                "const": "male"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_previous_status",
+              "schema": {
+                "const": "married"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_still_married_men",
+              "schema": {
+                "enum": [
+                  "new_wife",
+                  "new_lost_wife"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "Tell us about each wife you marry since our last interview:",
+              "html": false
+            },
+            {
+              "type": "Label",
+              "text": "Enter information for each NEW current wife",
+              "html": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_up_sex",
+              "schema": {
+                "const": "male"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_previous_status",
+              "schema": {
+                "const": "married"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_still_married_men",
+              "schema": {
+                "enum": [
+                  "new_wife",
+                  "new_lost_wife"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/linked_track_mrh_current_wife"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_up_sex",
+              "schema": {
+                "const": "male"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_previous_status",
+              "schema": {
+                "enum": [
+                  "divorced",
+                  "widowed"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "Since our last interview, did you re-marry?",
+              "html": false
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/p_mrh_up_remarried_men",
+              "options": {
+                "format": "radio"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_up_sex",
+              "schema": {
+                "const": "male"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_previous_status",
+              "schema": {
+                "enum": [
+                  "divorced",
+                  "widowed"
+                ]
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_remarried_men",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "How many wife do you currently have?",
+              "html": false
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/p_mrh_up_wife_nb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_up_sex",
+              "schema": {
+                "const": "male"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_previous_status",
+              "schema": {
+                "enum": [
+                  "divorced",
+                  "widowed"
+                ]
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_wife_nb",
+              "schema": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "Enter information about each current wife (total number: {{data.p_mrh_up_wife_nb}}):",
+              "html": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_up_sex",
+              "schema": {
+                "const": "male"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_previous_status",
+              "schema": {
+                "enum": [
+                  "divorced",
+                  "widowed"
+                ]
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_wife_nb",
+              "schema": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/linked_track_mrh_current_wife"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_up_sex",
+              "schema": {
+                "const": "male"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_previous_status",
+              "schema": {
+                "const": "unmarried"
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "Since our last interview, did you marry?",
+              "html": false
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/p_mrh_up_marry",
+              "options": {
+                "format": "radio"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_up_sex",
+              "schema": {
+                "const": "male"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_previous_status",
+              "schema": {
+                "const": "unmarried"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_marry",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "How many wife do you currently have?",
+              "html": false
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/p_mrh_up_wife_nb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_up_sex",
+              "schema": {
+                "const": "male"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_previous_status",
+              "schema": {
+                "const": "unmarried"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_wife_nb",
+              "schema": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "Enter information about each current wife (total number: {{data.p_mrh_up_wife_nb}}):",
+              "html": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_up_sex",
+              "schema": {
+                "const": "male"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_previous_status",
+              "schema": {
+                "const": "unmarried"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_wife_nb",
+              "schema": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/linked_track_mrh_current_wife"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_mrh_up_sex",
+          "schema": {
+            "const": "female"
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "What were their previous marital status?",
+          "html": false
+        },
+        {
+          "type": "Label",
+          "text": "See on person screen",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_up_previous_status",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_up_sex",
+              "schema": {
+                "const": "female"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_previous_status",
+              "schema": {
+                "const": "married"
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "Since your last interview, are you still married to the same husband?",
+              "html": false
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/p_mrh_up_still_married_women",
+              "options": {
+                "format": "radio"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_up_sex",
+              "schema": {
+                "const": "female"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_previous_status",
+              "schema": {
+                "const": "married"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_still_married_women",
+              "schema": {
+                "const": "no"
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "Enter information about past husband:",
+              "html": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_up_sex",
+              "schema": {
+                "const": "female"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_previous_status",
+              "schema": {
+                "const": "married"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_still_married_women",
+              "schema": {
+                "const": "no"
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/linked_track_mrh_past_husband"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_up_sex",
+              "schema": {
+                "const": "female"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_previous_status",
+              "schema": {
+                "const": "married"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_still_married_women",
+              "schema": {
+                "const": "no"
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "Did you remarry?",
+              "html": false
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/p_mrh_up_remarried_women",
+              "options": {
+                "format": "radio"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_up_sex",
+              "schema": {
+                "const": "female"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_previous_status",
+              "schema": {
+                "const": "married"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_remarried_women",
+              "schema": {
+                "const": "yes"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_still_married_women",
+              "schema": {
+                "const": "no"
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "Enter information about NEW husband:",
+              "html": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_up_sex",
+              "schema": {
+                "const": "female"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_previous_status",
+              "schema": {
+                "const": "married"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_remarried_women",
+              "schema": {
+                "const": "yes"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_still_married_women",
+              "schema": {
+                "const": "no"
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/linked_track_mrh_current_husband"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_up_sex",
+              "schema": {
+                "const": "female"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_previous_status",
+              "schema": {
+                "enum": [
+                  "divorced",
+                  "widowed"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "Since our last interview, did you remarry?",
+              "html": false
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/p_mrh_up_remarried_women",
+              "options": {
+                "format": "radio"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_up_sex",
+              "schema": {
+                "const": "female"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_previous_status",
+              "schema": {
+                "enum": [
+                  "divorced",
+                  "widowed"
+                ]
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_remarried_women",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "Enter information about NEW husband:",
+              "html": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_up_sex",
+              "schema": {
+                "const": "female"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_previous_status",
+              "schema": {
+                "enum": [
+                  "divorced",
+                  "widowed"
+                ]
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_remarried_women",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/linked_track_mrh_current_husband"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_up_sex",
+              "schema": {
+                "const": "female"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_previous_status",
+              "schema": {
+                "const": "unmarried"
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "Since our last interview, did you marry?",
+              "html": false
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/p_mrh_up_marry",
+              "options": {
+                "format": "radio"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_up_sex",
+              "schema": {
+                "const": "female"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_previous_status",
+              "schema": {
+                "const": "unmarried"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_marry",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "Enter information about NEW husband:",
+              "html": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_up_sex",
+              "schema": {
+                "const": "female"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_previous_status",
+              "schema": {
+                "const": "unmarried"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_marry",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/linked_track_mrh_current_husband"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_mrh_up_sex",
+          "schema": {
+            "const": "female"
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "Since your last interview, did you give birth to any new child, living or dead today?",
+              "html": false
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/p_mrh_up_children_nb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_up_sex",
+              "schema": {
+                "const": "female"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_children_nb",
+              "schema": {
+                "minimum": 1
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "How many of them are still alive today?",
+              "html": false
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/p_mrh_up_children_alive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_up_sex",
+              "schema": {
+                "const": "female"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_children_nb",
+              "schema": {
+                "minimum": 1
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_children_alive",
+              "schema": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "Enter information about each NEW living child (total number: {{data.p_mrh_up_children_alive}}):",
+              "html": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "type": "AND",
+          "conditions": [
+            {
+              "scope": "#/properties/p_mrh_up_sex",
+              "schema": {
+                "const": "female"
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_children_nb",
+              "schema": {
+                "minimum": 1
+              }
+            },
+            {
+              "scope": "#/properties/p_mrh_up_children_alive",
+              "schema": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/linked_track_mrh_children"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_mrh_up_sex",
+          "schema": {
+            "enum": [
+              "male",
+              "female"
+            ]
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "Enter participant new marital status:",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_up_new_marital_status",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_mrh_up_sex",
+          "schema": {
+            "enum": [
+              "male",
+              "female"
+            ]
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "Check if household members are still alive.",
+          "html": false
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_mrh_up_sex",
+          "schema": {
+            "enum": [
+              "male",
+              "female"
+            ]
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "I.38. Notes:",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_sd_note_survey",
+          "options": {
+            "multi": true
+          }
+        }
+      ]
+    }
+  ]
+}

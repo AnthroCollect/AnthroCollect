@@ -1,0 +1,191 @@
+{
+  "type": "SwipeLayout",
+  "options": {
+    "headerTitle": "Demographic Event: Person died",
+    "headerFields": [],
+    "labelLayout": "stacked"
+  },
+  "elements": [
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "Moving: {{data.p_names}} (<span style='color:red;'>{{data.p_name_mother}}</span>/<span style='color:blue;'>{{data.p_name_father}}</span>) into:<br/> household #{{data.hh_number}} ({{data.hh_hoh_male}} / {{data.hh_hoh_female}}).<br/>\nDate of observation: {{data.obsdate}}",
+          "html": true,
+          "options": {
+            "html": true,
+            "format": "html"
+          }
+        },
+        {
+          "type": "Label",
+          "text": "1. Who is collecting the data?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_death_researcher",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "2. What is the name of the informant?",
+          "html": false
+        },
+        {
+          "type": "Label",
+          "text": "If you cannot find the person, click on clear and next.",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_death_informant"
+        },
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "2.bis. Unable to find the person? Please write their name instead.",
+              "html": false
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/p_death_informant_name"
+            }
+          ],
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_death_informant",
+              "schema": {
+                "not": {
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "3.Did the person died?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_death_observed",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_death_observed",
+          "schema": {
+            "const": "yes"
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "4. When did this person died?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_death_when",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_death_observed",
+          "schema": {
+            "const": "yes"
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "5. How did this person died?",
+          "html": false
+        },
+        {
+          "type": "Label",
+          "text": "If \"other\" selected, wait for the next question to appear",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_death_how",
+          "options": {
+            "format": "radio"
+          }
+        },
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "6. Enter other reason:",
+              "html": false
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/p_death_how_other"
+            }
+          ],
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_death_how",
+              "schema": {
+                "const": "other"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "7. Notes",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_death_note"
+        }
+      ]
+    }
+  ]
+}

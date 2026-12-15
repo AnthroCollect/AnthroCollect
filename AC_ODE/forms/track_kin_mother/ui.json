@@ -1,0 +1,367 @@
+{
+  "type": "SwipeLayout",
+  "options": {
+    "headerTitle": "Kinship mother",
+    "headerFields": [],
+    "labelLayout": "stacked"
+  },
+  "elements": [
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/p_kin_mother_id",
+          "options": {
+            "readOnly": false
+          }
+        },
+        {
+          "type": "Label",
+          "text": "G.8.a. What is the name of your biological mother?",
+          "html": false
+        },
+        {
+          "type": "Label",
+          "text": "If you cannot find the person, click on clear and next.",
+          "html": false
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_kin_mother_id",
+          "schema": {
+            "not": {
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "G.8.a.bis. Unable to find the person? Please write their name instead.",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_kin_mother_name"
+        },
+        {
+          "type": "Label",
+          "text": "G.8.b. Is your biological mother alive?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_kin_mother_alive",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_kin_mother_id",
+          "schema": {
+            "not": {
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "G.8.c. What is your mother's ethnicity?",
+          "html": false
+        },
+        {
+          "type": "Label",
+          "text": "(wait for the next question if you selected 'other')",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_kin_mother_ethnicity",
+          "options": {
+            "autocomplete": true
+          }
+        },
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "G.8.c.bis. Enter the other ethnicity:",
+              "html": false
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/p_kin_mother_ethnicity_other"
+            }
+          ],
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_kin_mother_ethnicity",
+              "schema": {
+                "const": "other"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_kin_mother_id",
+          "schema": {
+            "not": {
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "G.8.d. Where was your biological mother born?",
+          "html": false
+        },
+        {
+          "type": "Label",
+          "text": "(wait for the next question if you selected 'other')",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_kin_mother_born",
+          "options": {
+            "autocomplete": true
+          }
+        },
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "G.8.d.bis. Enter the other village:",
+              "html": false
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/p_kin_mother_born_other"
+            }
+          ],
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_kin_mother_born",
+              "schema": {
+                "const": "other"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_kin_mother_id",
+          "schema": {
+            "not": {
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "G.8.e. Where does/did your biological mother live?",
+          "html": false
+        },
+        {
+          "type": "Label",
+          "text": "(wait for the next question if you selected 'other')",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_kin_mother_living_place",
+          "options": {
+            "autocomplete": true
+          }
+        },
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "G.8.e.bis. Enter the other village:",
+              "html": false
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/p_kin_mother_living_place_other"
+            }
+          ],
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_kin_mother_living_place",
+              "schema": {
+                "const": "other"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_kin_mother_id",
+          "schema": {
+            "not": {
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "G.8.f. What is the name of your biological mother’s mother if you know it?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_kin_mothers_mother"
+        },
+        {
+          "type": "Label",
+          "text": "G.8.g. What is your biological mother’s mother ethnicity?",
+          "html": false
+        },
+        {
+          "type": "Label",
+          "text": "(wait for the next question if you selected 'other')",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_kin_mothers_mother_ethnicity",
+          "options": {
+            "autocomplete": true
+          }
+        },
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "G.8.g.bis. Enter the other ethnicity:",
+              "html": false
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/p_kin_mothers_mother_ethnicity_other"
+            }
+          ],
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_kin_mothers_mother_ethnicity",
+              "schema": {
+                "const": "other"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_kin_mother_id",
+          "schema": {
+            "not": {
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "G.8.h. What is the name of your biological mother’s father if you know it?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_kin_mothers_father"
+        },
+        {
+          "type": "Label",
+          "text": "G.8.g. What is your biological mother’s father ethnicity?",
+          "html": false
+        },
+        {
+          "type": "Label",
+          "text": "(wait for the next question if you selected 'other')",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_kin_mothers_father_ethnicity",
+          "options": {
+            "autocomplete": true
+          }
+        },
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "G.8.g.bis. Enter the other ethnicity:",
+              "html": false
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/p_kin_mothers_father_ethnicity_other"
+            }
+          ],
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_kin_mothers_father_ethnicity",
+              "schema": {
+                "const": "other"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "p_mrh_children_id": {
+      "type": "string",
+      "format": "select-person",
+      "title": "Mrh Children Id",
+      "description": "Select a person",
+      "readOnly": false
+    },
+    "p_mrh_children_name": {
+      "type": "string",
+      "title": "Mrh Children Name",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_mrh_chlidren_sex": {
+      "type": "string",
+      "title": "Mrh Chlidren Sex",
+      "description": "",
+      "$ref": "#/$defs/mf",
+      "readOnly": false
+    },
+    "p_mrh_children_dob_known": {
+      "type": "string",
+      "title": "Mrh Children Dob Known",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/yesno",
+      "readOnly": false
+    },
+    "p_mrh_tmp_dob": {
+      "type": "string",
+      "title": "Mrh Tmp Dob",
+      "description": "Format MM/DD/YYYY",
+      "maxLength": 200,
+      "readOnly": false,
+      "format": "adate"
+    },
+    "children_min_age": {
+      "type": "integer",
+      "title": "Children Min Age",
+      "description": "",
+      "minimum": 0,
+      "readOnly": false
+    },
+    "children_max_age": {
+      "type": "integer",
+      "title": "Children Max Age",
+      "description": "",
+      "minimum": 0,
+      "readOnly": false
+    },
+    "p_mrh_children_dob_min": {
+      "type": "string",
+      "format": "date",
+      "title": "Mrh Children Dob Min",
+      "description": "",
+      "readOnly": true
+    },
+    "p_mrh_children_dob_max": {
+      "type": "string",
+      "format": "date",
+      "title": "Mrh Children Dob Max",
+      "description": "",
+      "readOnly": true
+    },
+    "p_mrh_children_husbands": {
+      "type": "string",
+      "title": "Mrh Children Husbands",
+      "description": "",
+      "$ref": "#/$defs/yesno2",
+      "readOnly": false
+    },
+    "p_mrh_children_birth_father_ok": {
+      "type": "string",
+      "title": "Mrh Children Birth Father Ok",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/yesno",
+      "readOnly": false
+    },
+    "p_mrh_children_birth_father_id": {
+      "type": "string",
+      "format": "select-person",
+      "title": "Mrh Children Birth Father Id",
+      "description": "Select a person",
+      "readOnly": false
+    },
+    "p_mrh_children_birth_father_name": {
+      "type": "string",
+      "title": "Mrh Children Birth Father Name",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_mrh_children_live_within_community": {
+      "type": "string",
+      "title": "Mrh Children Live Within Community",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/yesno",
+      "readOnly": false
+    },
+    "p_mrh_children_left_reason": {
+      "type": "string",
+      "title": "Mrh Children Left Reason",
+      "description": "(Wait for next question if you selected  'Other')",
+      "$ref": "#/$defs/dispersal",
+      "readOnly": false
+    },
+    "p_mrh_children_left_reason_other": {
+      "type": "string",
+      "title": "Mrh Children Left Reason Other",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_mrh_children_born_hospital": {
+      "type": "string",
+      "title": "Mrh Children Born Hospital",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/yesno",
+      "readOnly": false
+    },
+    "p_mrh_children_went_school": {
+      "type": "string",
+      "title": "Mrh Children Went School",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/yesno",
+      "readOnly": false
+    },
+    "p_mrh_children_currently_school": {
+      "type": "string",
+      "title": "Mrh Children Currently School",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/yesno",
+      "readOnly": false
+    },
+    "p_mrh_children_grade_attended": {
+      "type": "integer",
+      "title": "Mrh Children Grade Attended",
+      "description": "0 for preschool",
+      "minimum": 0,
+      "readOnly": false
+    },
+    "p_mrh_children_current_school_name": {
+      "type": "string",
+      "title": "Mrh Children Current School Name",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_mrh_children_highest_completed_grade": {
+      "type": "integer",
+      "title": "Mrh Children Highest Completed Grade",
+      "description": "",
+      "minimum": 0,
+      "readOnly": false
+    },
+    "p_mrh_children_past_school_name": {
+      "type": "string",
+      "title": "Mrh Children Past School Name",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_mrh_children_married": {
+      "type": "string",
+      "title": "Mrh Children Married",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/yesno",
+      "readOnly": false
+    },
+    "p_mrh_children_photo": {
+      "type": "object",
+      "format": "photo",
+      "title": "Mrh Children Photo",
+      "description": "Take or select a photo",
+      "readOnly": false
+    },
+    "p_id": {
+      "type": "string",
+      "title": "Id",
+      "description": "",
+      "readOnly": true
+    },
+    "p_mrh_children_community": {
+      "type": "string",
+      "title": "Mrh Children Community",
+      "description": "",
+      "readOnly": true
+    },
+    "p_mrh_children_display": {
+      "type": "string",
+      "title": "Mrh Children Display",
+      "description": "",
+      "readOnly": true
+    },
+    "p_mrh_children_birth_father_display": {
+      "type": "string",
+      "title": "Mrh Children Birth Father Display",
+      "description": "",
+      "readOnly": true
+    }
+  },
+  "required": [],
+  "title": "track_mrh_children",
+  "$defs": {
+    "mf": {
+      "oneOf": [
+        {
+          "const": "male",
+          "title": "Man"
+        },
+        {
+          "const": "female",
+          "title": "Woman"
+        }
+      ]
+    },
+    "yesno2": {
+      "oneOf": [
+        {
+          "const": "yes",
+          "title": "Yes"
+        },
+        {
+          "const": "no",
+          "title": "No"
+        },
+        {
+          "const": "unk",
+          "title": "I don't know"
+        },
+        {
+          "const": "no_say",
+          "title": "I don't want to say"
+        },
+        {
+          "const": "na",
+          "title": "NA"
+        }
+      ]
+    },
+    "dispersal": {
+      "oneOf": [
+        {
+          "const": "marriage",
+          "title": "Child got married"
+        },
+        {
+          "const": "school",
+          "title": "Child at school"
+        },
+        {
+          "const": "wage_work",
+          "title": "Child work for wage labor"
+        },
+        {
+          "const": "cattle_camp",
+          "title": "Child at cattle camp"
+        },
+        {
+          "const": "town_live",
+          "title": "Child is living in town"
+        },
+        {
+          "const": "mother_left",
+          "title": "I left the community"
+        },
+        {
+          "const": "other",
+          "title": "Other"
+        }
+      ]
+    }
+  }
+}

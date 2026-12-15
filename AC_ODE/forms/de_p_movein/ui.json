@@ -1,0 +1,70 @@
+{
+  "type": "SwipeLayout",
+  "options": {
+    "headerTitle": "Demographic Event: Person move-in",
+    "headerFields": [],
+    "labelLayout": "stacked"
+  },
+  "elements": [
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "Moving: {{data.p_names}} (<span style='color:red;'>{{data.p_name_mother}}</span>/<span style='color:blue;'>{{data.p_name_father}}</span>) into:<br/> household #{{data.hh_number}} ({{data.hh_hoh_male}} / {{data.hh_hoh_female}}).<br/>\r\nDate of observation: {{data.obsdate}}",
+          "html": true,
+          "options": {
+            "html": true,
+            "format": "html"
+          }
+        },
+        {
+          "type": "Label",
+          "text": "When did this person move into the household?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/movein_date",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "Who is collecting the data?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/researcher",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "Notes:",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/movein_notes",
+          "options": {
+            "multi": true
+          }
+        }
+      ]
+    }
+  ]
+}

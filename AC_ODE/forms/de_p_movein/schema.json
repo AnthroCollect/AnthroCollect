@@ -1,0 +1,173 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "obsdate": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Obsdate",
+      "description": "Date and time when this form was started",
+      "readOnly": true
+    },
+    "movein_date": {
+      "type": "string",
+      "title": "Movein Date",
+      "description": "",
+      "$ref": "#/$defs/movein_list",
+      "readOnly": false
+    },
+    "researcher": {
+      "type": "string",
+      "title": "Researcher",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/researcher_list",
+      "readOnly": false
+    },
+    "movein_notes": {
+      "type": "string",
+      "title": "Movein Notes",
+      "description": "",
+      "maxLength": 2000,
+      "readOnly": false
+    },
+    "hh_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Id",
+      "description": "",
+      "readOnly": true
+    },
+    "hh_hoh_male": {
+      "type": "string",
+      "title": "Hoh Male",
+      "description": "",
+      "readOnly": true
+    },
+    "hh_hoh_female": {
+      "type": "string",
+      "title": "Hoh Female",
+      "description": "",
+      "readOnly": true
+    },
+    "hh_number": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "title": "Number",
+      "description": "",
+      "readOnly": true
+    },
+    "p_id": {
+      "type": "string",
+      "title": "Id",
+      "description": "",
+      "readOnly": true
+    },
+    "p_sex": {
+      "type": "string",
+      "title": "Sex",
+      "description": "",
+      "readOnly": true
+    },
+    "p_dob": {
+      "type": "string",
+      "title": "Dob",
+      "description": "",
+      "readOnly": true
+    },
+    "p_names": {
+      "type": "string",
+      "title": "Names",
+      "description": "",
+      "readOnly": true
+    },
+    "p_clan": {
+      "type": "string",
+      "title": "Clan",
+      "description": "",
+      "readOnly": true
+    },
+    "p_name_father": {
+      "type": "string",
+      "title": "Name Father",
+      "description": "",
+      "readOnly": true
+    },
+    "p_name_mother": {
+      "type": "string",
+      "title": "Name Mother",
+      "description": "",
+      "readOnly": true
+    },
+    "event_note": {
+      "type": "string",
+      "title": "Event Note",
+      "description": "",
+      "readOnly": true
+    }
+  },
+  "required": [],
+  "title": "Demographic Event: Person move-in",
+  "$defs": {
+    "movein_list": {
+      "oneOf": [
+        {
+          "const": "new_hh",
+          "title": "New household"
+        },
+        {
+          "const": "today",
+          "title": "Today"
+        },
+        {
+          "const": "yesterday",
+          "title": "Yesterday"
+        },
+        {
+          "const": "this_week",
+          "title": "This week"
+        },
+        {
+          "const": "last_week",
+          "title": "Last week"
+        },
+        {
+          "const": "this_month",
+          "title": "This Month"
+        },
+        {
+          "const": "3_month",
+          "title": "3 month ago"
+        },
+        {
+          "const": "6_month",
+          "title": "6 month ago"
+        },
+        {
+          "const": "1_year",
+          "title": "1 year ago"
+        },
+        {
+          "const": "2_year",
+          "title": "2 years ago"
+        },
+        {
+          "const": "5_year",
+          "title": "5 years ago"
+        },
+        {
+          "const": "10_year",
+          "title": "10 years ago"
+        },
+        {
+          "const": "more_10_year",
+          "title": "More than 10 years ago"
+        }
+      ]
+    }
+  }
+}

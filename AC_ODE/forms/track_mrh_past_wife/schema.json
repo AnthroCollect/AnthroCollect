@@ -1,0 +1,96 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "p_mrh_past_wife_id": {
+      "type": "string",
+      "format": "select-person",
+      "title": "Mrh Past Wife Id",
+      "description": "Select a person",
+      "readOnly": false
+    },
+    "p_mrh_past_wife_name": {
+      "type": "string",
+      "title": "Mrh Past Wife Name",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_mrh_past_wife_end_reason": {
+      "type": "array",
+      "title": "Mrh Past Wife End Reason",
+      "description": "(wait for next question if you selected \"Other\")",
+      "items": {
+        "type": "string",
+        "$ref": "#/$defs/wedding_ended"
+      },
+      "uniqueItems": true,
+      "readOnly": false
+    },
+    "p_mrh_past_wife_end_reason_other": {
+      "type": "string",
+      "title": "Mrh Past Wife End Reason Other",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_mrh_past_wife_children": {
+      "type": "string",
+      "title": "Mrh Past Wife Children",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/yesno",
+      "readOnly": false
+    },
+    "p_mrh_past_wife_children_nb": {
+      "type": "integer",
+      "title": "Mrh Past Wife Children Nb",
+      "description": "",
+      "minimum": 0,
+      "readOnly": false
+    },
+    "p_id": {
+      "type": "string",
+      "title": "Id",
+      "description": "",
+      "readOnly": true
+    },
+    "p_mrh_past_wife_display": {
+      "type": "string",
+      "title": "Mrh Past Wife Display",
+      "description": "",
+      "readOnly": true
+    }
+  },
+  "required": [],
+  "title": "track_mrh_past_wife",
+  "$defs": {
+    "wedding_ended": {
+      "oneOf": [
+        {
+          "const": "died",
+          "title": "Died"
+        },
+        {
+          "const": "disapeared",
+          "title": "Disapeared"
+        },
+        {
+          "const": "left",
+          "title": "Left"
+        },
+        {
+          "const": "infidelity",
+          "title": "Infidelity"
+        },
+        {
+          "const": "reproductive_issues",
+          "title": "Reproductive issues"
+        },
+        {
+          "const": "other",
+          "title": "Other"
+        }
+      ]
+    }
+  }
+}

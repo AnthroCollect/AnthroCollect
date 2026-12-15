@@ -1,0 +1,165 @@
+{
+  "type": "SwipeLayout",
+  "options": {
+    "headerTitle": "Structure",
+    "headerFields": [],
+    "labelLayout": "stacked"
+  },
+  "elements": [
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "Visiting: {{data.hh_number}}, senior male: {{data.hh_hoh_male}}, senior female: {{data.hh_hoh_female}}\r\nDate of visit: {{data.obsdate}}",
+          "html": false
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "D.1. Who is collecting the data?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/hh_hut_researcher_name",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "D.2. Geopoint of entrance to hut",
+          "html": false
+        },
+        {
+          "type": "Label",
+          "text": "Please allow the GPS location to settle before continuing, or enter latitude and longitude manually.",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/hh_hut_gps"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "D.3. What is the hut type?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/hh_hut_type",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "D.4. Solar panel present?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/hh_hut_solar_panel",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "D.5. What is the roof type?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/hh_hut_roof",
+          "options": {
+            "format": "radio"
+          }
+        },
+        {
+          "type": "Label",
+          "text": "D.6. Roof type:",
+          "html": false,
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/hh_hut_roof",
+              "schema": {
+                "const": "other"
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/hh_hut_roof_other",
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/hh_hut_roof",
+              "schema": {
+                "const": "other"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "D.7. Take a photograph of the hut.",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/hh_hut_photo"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "D.8. Notes:",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/hh_hut_note_survey",
+          "options": {
+            "multi": true
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "type": "SwipeLayout",
+  "options": {
+    "headerTitle": "Ranking everyone",
+    "headerFields": [],
+    "labelLayout": "stacked"
+  },
+  "elements": [
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "Interviewing {{data.p_names}}, performing a ranking of people in the village<br/>\nDate of observation: {{data.obsdate}}",
+          "html": true,
+          "options": {
+            "html": true,
+            "format": "html"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/ranking_for",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "Please rank these people",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/demo_ranking"
+        }
+      ]
+    }
+  ]
+}

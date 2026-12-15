@@ -1,0 +1,155 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "obsdate": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Obsdate",
+      "description": "Date and time when this form was started",
+      "readOnly": true
+    },
+    "p_consent_researcher": {
+      "type": "string",
+      "title": "Consent Researcher",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/researcher_list",
+      "readOnly": false
+    },
+    "p_consent_assistant": {
+      "type": "string",
+      "title": "Consent Assistant",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/assistant_list",
+      "readOnly": false
+    },
+    "p_consent_read": {
+      "type": "string",
+      "title": "Consent Read",
+      "description": "(Wait for the next question if you answered \"yes\")",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/yesno",
+      "readOnly": false
+    },
+    "p_consent_yes": {
+      "type": "string",
+      "title": "Consent Yes",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/yesno",
+      "readOnly": false
+    },
+    "p_consent_no_note": {
+      "type": "string",
+      "title": "Consent No Note",
+      "description": "",
+      "maxLength": 2000,
+      "readOnly": false
+    },
+    "p_photo_update": {
+      "type": "object",
+      "format": "photo",
+      "title": "",
+      "description": "",
+      "readOnly": false
+    },
+    "p_name_new": {
+      "type": "string",
+      "title": "Name New",
+      "description": "You can also rectify the original name by clicking 'yes'",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/yesno",
+      "readOnly": false
+    },
+    "p_name_update": {
+      "type": "string",
+      "title": "Name Update",
+      "description": "Enter name and father's name",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_consent_gps": {
+      "type": "string",
+      "title": "Consent Gps",
+      "description": "",
+      "readOnly": true
+    },
+    "p_consent_display": {
+      "type": "string",
+      "title": "Consent Display",
+      "description": "",
+      "readOnly": true
+    },
+    "p_consent_yes_display": {
+      "type": "string",
+      "title": "Consent Yes Display",
+      "description": "",
+      "readOnly": true
+    },
+    "p_consent_no_display": {
+      "type": "string",
+      "title": "Consent No Display",
+      "description": "",
+      "readOnly": true
+    },
+    "p_id": {
+      "type": "string",
+      "title": "Id",
+      "description": "",
+      "readOnly": true
+    },
+    "p_sex": {
+      "type": "string",
+      "title": "Sex",
+      "description": "",
+      "readOnly": true
+    },
+    "p_dob": {
+      "type": "string",
+      "title": "Dob",
+      "description": "",
+      "readOnly": true
+    },
+    "p_names": {
+      "type": "string",
+      "title": "Names",
+      "description": "",
+      "readOnly": true
+    },
+    "p_clan": {
+      "type": "string",
+      "title": "Clan",
+      "description": "",
+      "readOnly": true
+    },
+    "p_num": {
+      "type": "string",
+      "title": "Num",
+      "description": "",
+      "readOnly": true
+    },
+    "obsdate_display": {
+      "type": "string",
+      "title": "Obsdate Display",
+      "description": "",
+      "readOnly": true
+    }
+  },
+  "required": [
+    "p_consent_read"
+  ],
+  "title": "Consent",
+  "if": {
+    "properties": {
+      "p_consent_read": {
+        "const": "yes"
+      }
+    },
+    "required": [
+      "p_consent_read"
+    ]
+  },
+  "then": {
+    "required": [
+      "p_consent_read",
+      "p_consent_yes"
+    ]
+  }
+}

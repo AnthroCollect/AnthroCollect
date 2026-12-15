@@ -1,0 +1,161 @@
+{
+  "type": "SwipeLayout",
+  "options": {
+    "headerTitle": "Current husband",
+    "headerFields": ["p_mrh_number_wife_husband"], 
+    "labelLayout": "stacked"
+  },
+  "elements": [
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_husband_id",
+          "options": {
+            "readOnly": false
+          }
+        },
+        {
+          "type": "Label",
+          "text": "What is your husband's name?",
+          "html": false
+        },
+        {
+          "type": "Label",
+          "text": "If you cannot find the person, click on clear and next.",
+          "html": false
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_mrh_husband_id",
+          "schema": {
+            "not": {
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "Unable to find the person? Please write their name instead.",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_husband_name"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "Is your husband alive now?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_husband_alive",
+          "options": {
+            "format": "radio"
+          }
+        },
+        {
+          "type": "Label",
+          "text": "How many wives does/did your husband have?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_number_wife_husband"
+        },
+        {
+          "type": "Label",
+          "text": "Which wife are/were you?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_number_marriage"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "Do you currently live with your husband?",
+          "html": false,
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_mrh_husband_alive",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_husband_live",
+          "options": {
+            "format": "radio"
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_mrh_husband_alive",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          }
+        },
+        {
+          "type": "Label",
+          "text": "Did you live with your past husband?",
+          "html": false,
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_mrh_husband_alive",
+              "schema": {
+                "not": {
+                  "const": "yes"
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_mrh_husband_live_past",
+          "options": {
+            "format": "radio"
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_mrh_husband_alive",
+              "schema": {
+                "not": {
+                  "const": "yes"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "obsdate": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Obsdate",
+      "description": "Date and time when this form was started",
+      "readOnly": true
+    },
+    "hh_hut_researcher_name": {
+      "type": "string",
+      "title": "Hut Researcher Name",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/researcher_list",
+      "readOnly": false
+    },
+    "hh_hut_type": {
+      "type": "string",
+      "title": "Hut Type",
+      "description": "",
+      "$ref": "#/$defs/hut_type_selection",
+      "readOnly": false
+    },
+    "hh_hut_solar_panel": {
+      "type": "string",
+      "title": "Hut Solar Panel",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/yesno",
+      "readOnly": false
+    },
+    "hh_hut_roof": {
+      "type": "string",
+      "title": "Hut Roof",
+      "description": "(wait for the next question if you selected 'other')",
+      "$ref": "#/$defs/roof_selection",
+      "readOnly": false
+    },
+    "hh_hut_roof_other": {
+      "type": "string",
+      "title": "Hut Roof Other",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "hh_hut_photo": {
+      "type": "object",
+      "format": "photo",
+      "title": "Hut Photo",
+      "description": "Take a PORTRAIT picture",
+      "readOnly": false
+    },
+    "hh_hut_note_survey": {
+      "type": "string",
+      "title": "Hut Note Survey",
+      "description": "",
+      "maxLength": 2000,
+      "readOnly": false
+    },
+    "hh_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Id",
+      "description": "",
+      "readOnly": true
+    },
+    "hh_hoh_male": {
+      "type": "string",
+      "title": "Hoh Male",
+      "description": "",
+      "readOnly": true
+    },
+    "hh_hoh_female": {
+      "type": "string",
+      "title": "Hoh Female",
+      "description": "",
+      "readOnly": true
+    },
+    "hh_number": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "title": "Number",
+      "description": "",
+      "readOnly": true
+    },
+    "obsdate_display": {
+      "type": "string",
+      "title": "Obsdate Display",
+      "description": "",
+      "readOnly": true
+    },
+    "hh_hut_gps": {
+      "type": "string",
+      "format": "gps",
+      "title": "Hut entrance GPS",
+      "description": "Geopoint at the entrance to this hut. Use device GPS when possible, or enter decimal degrees manually.",
+      "readOnly": false
+    }
+  },
+  "required": [],
+  "title": "Structure",
+  "$defs": {
+    "hut_type_selection": {
+      "oneOf": [
+        {
+          "const": "village_hut",
+          "title": "Village hut/residence"
+        },
+        {
+          "const": "field_hut",
+          "title": "Field hut"
+        }
+      ]
+    },
+    "roof_selection": {
+      "oneOf": [
+        {
+          "const": "tarp",
+          "title": "Tarp"
+        },
+        {
+          "const": "tin",
+          "title": "Tin"
+        },
+        {
+          "const": "grass",
+          "title": "Grass"
+        },
+        {
+          "const": "other",
+          "title": "Other"
+        }
+      ]
+    }
+  }
+}

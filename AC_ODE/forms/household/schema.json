@@ -1,0 +1,165 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "obsdate": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Obsdate",
+      "description": "Date and time when this form was started",
+      "readOnly": true
+    },
+    "hh_number": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "title": "Number",
+      "description": "",
+      "readOnly": false
+    },
+    "hh_village_name": {
+      "type": "string",
+      "title": "Village Name",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/villages",
+      "readOnly": false
+    },
+    "hh_researcher_name": {
+      "type": "string",
+      "title": "Researcher Name",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/researcher_list",
+      "readOnly": false
+    },
+    "hh_assistant_name": {
+      "type": "string",
+      "title": "Assistant Name",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/assistant_list",
+      "readOnly": false
+    },
+    "hh_informant": {
+      "type": "string",
+      "title": "Informant",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "hh_consent_read": {
+      "type": "string",
+      "title": "Consent Read",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/yesno",
+      "readOnly": false
+    },
+    "hh_consent_yes": {
+      "type": "string",
+      "title": "Consent Yes",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/yesno",
+      "readOnly": false
+    },
+    "hoh_male": {
+      "type": "string",
+      "title": "Male",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_hoh_male_id": {
+      "type": "string",
+      "format": "select-person",
+      "title": "Hoh Male Id",
+      "description": "Select a person",
+      "readOnly": false,
+      "formType": "hh_person",
+      "villageField": "hh_village_name",
+      "filterSex": "male"
+    },
+    "hoh_female": {
+      "type": "string",
+      "title": "Female",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_hoh_female_id": {
+      "type": "string",
+      "format": "select-person",
+      "title": "Hoh Female Id",
+      "description": "Select a person",
+      "readOnly": false,
+      "formType": "hh_person",
+      "villageField": "hh_village_name",
+      "filterSex": "female"
+    },
+    "hh_note_survey": {
+      "type": "string",
+      "title": "Note Survey",
+      "description": "",
+      "maxLength": 2000,
+      "readOnly": false
+    },
+    "village": {
+      "type": "string",
+      "title": "Village",
+      "description": "",
+      "readOnly": true
+    },
+    "hh_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Id",
+      "description": "",
+      "readOnly": true
+    },
+    "suggested_hh_num": {
+      "type": "integer",
+      "title": "Suggested Hh Num",
+      "description": "",
+      "readOnly": true
+    },
+    "hh_gps": {
+      "type": "string",
+      "title": "Gps",
+      "description": "",
+      "readOnly": true
+    },
+    "hh_consent_display": {
+      "type": "string",
+      "title": "Consent Display",
+      "description": "",
+      "readOnly": true
+    },
+    "date_form_display": {
+      "type": "string",
+      "title": "Date Form Display",
+      "description": "",
+      "readOnly": true
+    }
+  },
+  "required": [
+    "hh_consent_read"
+  ],
+  "title": "Household",
+  "if": {
+    "properties": {
+      "hh_consent_read": {
+        "const": "yes"
+      }
+    },
+    "required": [
+      "hh_consent_read"
+    ]
+  },
+  "then": {
+    "required": [
+      "hh_consent_read",
+      "hh_consent_yes"
+    ]
+  }
+}

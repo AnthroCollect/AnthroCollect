@@ -1,0 +1,24 @@
+{
+    "meta": {
+      "description": "Synthetic fixture data for development and testing only",
+      "generated": true,
+      "contains_real_data": false
+    },
+    "participants": [
+      {
+        "id": "fake-001",
+        "age": 30,
+        "gender": "unspecified",
+        "location": "Example Village A",
+        "notes": "This is placeholder data for testing."
+      },
+      {
+        "id": "fake-002",
+        "age": 45,
+        "gender": "unspecified",
+        "location": "Example Village B",
+        "notes": "No real participant data is included."
+      }
+    ]
+  }
+  

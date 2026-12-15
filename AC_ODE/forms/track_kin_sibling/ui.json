@@ -1,0 +1,254 @@
+{
+  "type": "SwipeLayout",
+  "options": {
+    "headerTitle": "Kinship sibling",
+    "headerFields": [],
+    "labelLayout": "stacked"
+  },
+  "elements": [
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "G.10.a. What is their name?",
+          "html": false
+        },
+        {
+          "type": "Label",
+          "text": "If you cannot find the person, click on clear and next.",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_kin_sibling_id",
+          "options": {
+            "readOnly": false
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_kin_sibling_id",
+          "schema": {
+            "not": {
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "G.10.a.bis. Unable to find the person? Please write their name instead.",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_kin_sibling_name"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_kin_sibling_id",
+          "schema": {
+            "not": {
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "G.10.d. Are they a man or a woman?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_kin_sibling_sex",
+          "options": {
+            "format": "radio"
+          }
+        },
+        {
+          "type": "Label",
+          "text": "G.10.e. Do they live in this community?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_kin_sibling_within_community",
+          "options": {
+            "format": "radio"
+          }
+        },
+        {
+          "type": "VerticalLayout",
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_kin_sibling_within_community",
+              "schema": {
+                "const": "no"
+              }
+            }
+          },
+          "elements": [
+            {
+              "type": "Label",
+              "text": "G.10.f. Where do they live now?",
+              "html": false
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/p_kin_sibling_outside_community",
+              "options": {
+                "autocomplete": true
+              }
+            },
+            {
+              "type": "VerticalLayout",
+              "elements": [
+                {
+                  "type": "Label",
+                  "text": "G.10.f.bis. Enter the other community:",
+                  "html": false
+                },
+                {
+                  "type": "Control",
+                  "scope": "#/properties/p_kin_sibling_outside_community_other"
+                }
+              ],
+              "rule": {
+                "effect": "SHOW",
+                "condition": {
+                  "scope": "#/properties/p_kin_sibling_outside_community",
+                  "schema": {
+                    "const": "other"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "G.10.i. Are they married?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_kin_sibling_married",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_kin_sibling_married",
+          "schema": {
+            "const": "yes"
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "G.10.j. How many spouses does he have?",
+          "html": false,
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_kin_sibling_sex",
+              "schema": {
+                "const": "male"
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_kin_sibling_spouse_nb",
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_kin_sibling_sex",
+              "schema": {
+                "const": "male"
+              }
+            }
+          }
+        },
+        {
+          "type": "Label",
+          "text": "G.10.j. How many spouses does she have?",
+          "html": false,
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_kin_sibling_sex",
+              "schema": {
+                "const": "female"
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_kin_sibling_spouse_nb",
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_kin_sibling_sex",
+              "schema": {
+                "const": "female"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_kin_sibling_married",
+          "schema": {
+            "const": "yes"
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "G.10.k. Enter information about each spouse (total number of spouse is {{data.p_kin_sibling_spouse_nb}}):",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/linked_track_kin_sibling_spouse"
+        }
+      ]
+    }
+  ]
+}

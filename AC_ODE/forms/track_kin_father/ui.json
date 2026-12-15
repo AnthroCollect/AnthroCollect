@@ -1,0 +1,367 @@
+{
+  "type": "SwipeLayout",
+  "options": {
+    "headerTitle": "Kinship father",
+    "headerFields": [],
+    "labelLayout": "stacked"
+  },
+  "elements": [
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/p_kin_father_id",
+          "options": {
+            "readOnly": false
+          }
+        },
+        {
+          "type": "Label",
+          "text": "G.8.a. What is the name of your biological father?",
+          "html": false
+        },
+        {
+          "type": "Label",
+          "text": "If you cannot find the person, click on clear and next.",
+          "html": false
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_kin_father_id",
+          "schema": {
+            "not": {
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "G.8.a.bis. Unable to find the person? Please write their name instead.",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_kin_father_name"
+        },
+        {
+          "type": "Label",
+          "text": "G.7.b. Is your biological father alive?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_kin_father_alive",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_kin_father_id",
+          "schema": {
+            "not": {
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "G.7.c. What is your father's ethnicity?",
+          "html": false
+        },
+        {
+          "type": "Label",
+          "text": "(wait for the next question if you selected 'other')",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_kin_father_ethnicity",
+          "options": {
+            "autocomplete": true
+          }
+        },
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "G.7.c.bis. Enter the other ethnicity:",
+              "html": false
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/p_kin_father_ethnicity_other"
+            }
+          ],
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_kin_father_ethnicity",
+              "schema": {
+                "const": "other"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_kin_father_id",
+          "schema": {
+            "not": {
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "G.7.d. Where was your biological father born?",
+          "html": false
+        },
+        {
+          "type": "Label",
+          "text": "(wait for the next question if you selected 'other')",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_kin_father_born",
+          "options": {
+            "autocomplete": true
+          }
+        },
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "G.7.d.bis. Enter the other village:",
+              "html": false
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/p_kin_father_born_other"
+            }
+          ],
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_kin_father_born",
+              "schema": {
+                "const": "other"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_kin_father_id",
+          "schema": {
+            "not": {
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "G.7.e. Where does/did your biological father live?",
+          "html": false
+        },
+        {
+          "type": "Label",
+          "text": "(wait for the next question if you selected 'other')",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_kin_father_living_place",
+          "options": {
+            "autocomplete": true
+          }
+        },
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "G.7.e.bis. Enter the other village:",
+              "html": false
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/p_kin_father_living_place_other"
+            }
+          ],
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_kin_father_living_place",
+              "schema": {
+                "const": "other"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_kin_father_id",
+          "schema": {
+            "not": {
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "G.7.f. What is the name of your biological father’s mother if you know it?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_kin_fathers_mother"
+        },
+        {
+          "type": "Label",
+          "text": "G.7.g. What is your biological father’s mother ethnicity?",
+          "html": false
+        },
+        {
+          "type": "Label",
+          "text": "(wait for the next question if you selected 'other')",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_kin_fathers_mother_ethnicity",
+          "options": {
+            "autocomplete": true
+          }
+        },
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "G.7.g.bis. Enter the other ethnicity:",
+              "html": false
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/p_kin_fathers_mother_ethnicity_other"
+            }
+          ],
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_kin_fathers_mother_ethnicity",
+              "schema": {
+                "const": "other"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#/properties/p_kin_father_id",
+          "schema": {
+            "not": {
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "elements": [
+        {
+          "type": "Label",
+          "text": "G.7.h. What is the name of your biological father’s father if you know it?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_kin_fathers_father"
+        },
+        {
+          "type": "Label",
+          "text": "G.7.g. What is your biological father’s father ethnicity?",
+          "html": false
+        },
+        {
+          "type": "Label",
+          "text": "(wait for the next question if you selected 'other')",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_kin_fathers_father_ethnicity",
+          "options": {
+            "autocomplete": true
+          }
+        },
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "G.7.g.bis. Enter the other ethnicity:",
+              "html": false
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/p_kin_fathers_father_ethnicity_other"
+            }
+          ],
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_kin_fathers_father_ethnicity",
+              "schema": {
+                "const": "other"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

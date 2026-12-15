@@ -1,0 +1,131 @@
+{
+  "type": "SwipeLayout",
+  "options": {
+    "headerTitle": "Payment",
+    "headerFields": [],
+    "labelLayout": "stacked"
+  },
+  "elements": [
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "Visiting: {{data.p_names}}, Date of visit: {{data.obsdate}}",
+          "html": false
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "P.1. Who is collecting the data?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_pay_researcher_name",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "P.2. Who is assisting?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_pay_assistant_name",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "P.3. Select all the surveys completed:",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_pay_survey",
+          "options": {
+            "format": "checkbox"
+          }
+        },
+        {
+          "type": "Label",
+          "text": "P.5. payment amount:",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_pay_amount",
+          "options": {
+            "format": "checkbox"
+          }
+        },
+        {
+          "type": "Label",
+          "text": "P.6. If 'other' selected, enter payment:",
+          "html": false,
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_pay_amount",
+              "schema": {
+                "contains": {
+                  "const": "other"
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_pay_amount_other",
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/p_pay_amount",
+              "schema": {
+                "contains": {
+                  "const": "other"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "P.7. Notes:",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_pay_note_survey",
+          "options": {
+            "multi": true
+          }
+        }
+      ]
+    }
+  ]
+}

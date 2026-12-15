@@ -1,0 +1,481 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "obsdate": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Obsdate",
+      "description": "Date and time when this form was started",
+      "readOnly": true
+    },
+    "p_mrh_survey_by": {
+      "type": "string",
+      "title": "Mrh Survey By",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/yesno",
+      "readOnly": false
+    },
+    "p_mrh_informant": {
+      "type": "string",
+      "format": "select-person",
+      "title": "Mrh Informant",
+      "description": "Select a person",
+      "readOnly": false
+    },
+    "p_mrh_informant_name": {
+      "type": "string",
+      "title": "Mrh Informant Name",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_mrh_sex_indiv": {
+      "type": "string",
+      "title": "Mrh Sex Indiv",
+      "description": "",
+      "$ref": "#/$defs/mf",
+      "readOnly": false
+    },
+    "p_mrh_marital_status_indiv": {
+      "type": "string",
+      "title": "Mrh Marital Status Indiv",
+      "description": "",
+      "$ref": "#/$defs/marital_status",
+      "readOnly": false
+    },
+    "p_mrh_wife_nb": {
+      "type": "integer",
+      "title": "Mrh Wife Nb",
+      "description": "",
+      "minimum": 0,
+      "readOnly": false
+    },
+    "p_mrh_past_wife": {
+      "type": "string",
+      "title": "Mrh Past Wife",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/yesno",
+      "readOnly": false
+    },
+    "p_mrh_past_wife_nb": {
+      "type": "integer",
+      "title": "Mrh Past Wife Nb",
+      "description": "",
+      "minimum": 0,
+      "readOnly": false
+    },
+    "p_mrh_husband_id": {
+      "type": "string",
+      "format": "select-person",
+      "title": "Mrh Husband Id",
+      "description": "Select a person",
+      "readOnly": false
+    },
+    "p_mrh_husband_name": {
+      "type": "string",
+      "title": "Mrh Husband Name",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_mrh_husband_alive": {
+      "type": "string",
+      "title": "Mrh Husband Alive",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/yesno",
+      "readOnly": false
+    },
+    "p_mrh_number_wife_husband": {
+      "type": "integer",
+      "title": "Mrh Number Wife Husband",
+      "description": "",
+      "minimum": 0,
+      "readOnly": false
+    },
+    "p_mrh_number_marriage": {
+      "type": "integer",
+      "title": "Mrh Number Marriage",
+      "description": "",
+      "minimum": 0,
+      "readOnly": false
+    },
+    "p_mrh_husband_live": {
+      "type": "string",
+      "title": "Mrh Husband Live",
+      "description": "",
+      "$ref": "#/$defs/living_situation",
+      "readOnly": false
+    },
+    "p_mrh_husband_live_past": {
+      "type": "string",
+      "title": "Mrh Husband Live Past",
+      "description": "",
+      "$ref": "#/$defs/living_situation",
+      "readOnly": false
+    },
+    "p_mrh_married_before": {
+      "type": "string",
+      "title": "Mrh Married Before",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/yesno",
+      "readOnly": false
+    },
+    "p_mrh_past_husband_nb": {
+      "type": "integer",
+      "title": "Mrh Past Husband Nb",
+      "description": "",
+      "minimum": 0,
+      "readOnly": false
+    },
+    "p_mrh_children_nb": {
+      "type": "integer",
+      "title": "Mrh Children Nb",
+      "description": "",
+      "minimum": 0,
+      "readOnly": false
+    },
+    "p_mrh_children_alive": {
+      "type": "integer",
+      "title": "Mrh Children Alive",
+      "description": "",
+      "minimum": 0,
+      "readOnly": false
+    },
+    "p_mrh_birth_control_used": {
+      "type": "string",
+      "title": "Mrh Birth Control Used",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/yesno",
+      "readOnly": false
+    },
+    "p_mrh_birth_control_used_type": {
+      "type": "array",
+      "title": "Mrh Birth Control Used Type",
+      "description": "",
+      "items": {
+        "type": "string",
+        "$ref": "#/$defs/birth_control"
+      },
+      "uniqueItems": true,
+      "readOnly": false
+    },
+    "p_mrh_birth_control_other": {
+      "type": "string",
+      "title": "Mrh Birth Control Other",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_mrh_birth_control_reason": {
+      "type": "array",
+      "title": "Mrh Birth Control Reason",
+      "description": "",
+      "items": {
+        "type": "string",
+        "$ref": "#/$defs/birth_control_reason"
+      },
+      "uniqueItems": true,
+      "readOnly": false
+    },
+    "p_mrh_birth_control_reason_other": {
+      "type": "string",
+      "title": "Mrh Birth Control Reason Other",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_mrh_note_survey": {
+      "type": "string",
+      "title": "Mrh Note Survey",
+      "description": "",
+      "maxLength": 2000,
+      "readOnly": false
+    },
+    "p_mrh_researcher_name": {
+      "type": "string",
+      "title": "Mrh Researcher Name",
+      "description": "",
+      "readOnly": true
+    },
+    "p_mrh_assistant_name": {
+      "type": "string",
+      "title": "Mrh Assistant Name",
+      "description": "",
+      "readOnly": true
+    },
+    "p_mrh_gps": {
+      "type": "string",
+      "title": "Mrh Gps",
+      "description": "",
+      "readOnly": true
+    },
+    "p_mrh_consent_display": {
+      "type": "string",
+      "title": "Mrh Consent Display",
+      "description": "",
+      "readOnly": true
+    },
+    "p_mrh_consent_read": {
+      "type": "string",
+      "title": "Mrh Consent Read",
+      "description": "",
+      "readOnly": true
+    },
+    "p_mrh_consent_yes": {
+      "type": "string",
+      "title": "Mrh Consent Yes",
+      "description": "",
+      "readOnly": true
+    },
+    "p_id": {
+      "type": "string",
+      "title": "Id",
+      "description": "",
+      "readOnly": true
+    },
+    "p_sex": {
+      "type": "string",
+      "title": "Sex",
+      "description": "",
+      "readOnly": true
+    },
+    "p_dob": {
+      "type": "string",
+      "title": "Dob",
+      "description": "",
+      "readOnly": true
+    },
+    "p_names": {
+      "type": "string",
+      "title": "Names",
+      "description": "",
+      "readOnly": true
+    },
+    "p_clan": {
+      "type": "string",
+      "title": "Clan",
+      "description": "",
+      "readOnly": true
+    },
+    "p_num": {
+      "type": "string",
+      "title": "Num",
+      "description": "",
+      "readOnly": true
+    },
+    "obsdate_display": {
+      "type": "string",
+      "title": "Obsdate Display",
+      "description": "",
+      "readOnly": true
+    },
+    "p_mrh_husband_alive_integer": {
+      "type": "string",
+      "title": "Mrh Husband Alive Integer",
+      "description": "",
+      "readOnly": true
+    },
+    "p_mrh_husband_live_past_integer": {
+      "type": "string",
+      "title": "Mrh Husband Live Past Integer",
+      "description": "",
+      "readOnly": true
+    },
+    "p_mrh_husband_display": {
+      "type": "string",
+      "title": "Mrh Husband Display",
+      "description": "",
+      "readOnly": true
+    },
+    "p_mrh_informant_display": {
+      "type": "string",
+      "title": "Mrh Informant Display",
+      "description": "",
+      "readOnly": true
+    },
+    "linked_track_mrh_current_wife": {
+      "type": [
+        "array",
+        "string"
+      ],
+      "format": "sub-observation",
+      "title": "Track Mrh Current Wife Query",
+      "linkedForm": "track_mrh_current_wife",
+      "parentKey": "p_id",
+      "parentValuePath": "p_id",
+      "displayField": "observationId",
+      "allowDelete": true,
+      "subObservationInitValues": {
+        "p_id": "{{parentValue}}"
+      }
+    },
+    "linked_track_mrh_past_wife": {
+      "type": [
+        "array",
+        "string"
+      ],
+      "format": "sub-observation",
+      "title": "Track Mrh Past Wife Query",
+      "linkedForm": "track_mrh_past_wife",
+      "parentKey": "p_id",
+      "parentValuePath": "p_id",
+      "displayField": "observationId",
+      "allowDelete": true,
+      "subObservationInitValues": {
+        "p_id": "{{parentValue}}"
+      }
+    },
+    "linked_track_mrh_past_husband": {
+      "type": [
+        "array",
+        "string"
+      ],
+      "format": "sub-observation",
+      "title": "Track Mrh Past Husband Query",
+      "linkedForm": "track_mrh_past_husband",
+      "parentKey": "p_id",
+      "parentValuePath": "p_id",
+      "displayField": "observationId",
+      "allowDelete": true,
+      "subObservationInitValues": {
+        "p_id": "{{parentValue}}"
+      }
+    },
+    "linked_track_mrh_children": {
+      "type": [
+        "array",
+        "string"
+      ],
+      "format": "sub-observation",
+      "title": "Track Mrh Children Query",
+      "linkedForm": "track_mrh_children",
+      "parentKey": "p_id",
+      "parentValuePath": "p_id",
+      "displayField": "observationId",
+      "allowDelete": true,
+      "subObservationInitValues": {
+        "p_id": "{{parentValue}}"
+      }
+    }
+  },
+  "required": [],
+  "title": "Marital history",
+  "$defs": {
+    "mf": {
+      "oneOf": [
+        {
+          "const": "female",
+          "title": "Woman"
+        },
+        {
+          "const": "male",
+          "title": "Man"
+        }
+      ]
+    },
+    "marital_status": {
+      "oneOf": [
+        {
+          "const": "married",
+          "title": "Married"
+        },
+        {
+          "const": "unmarried",
+          "title": "Unmarried"
+        },
+        {
+          "const": "widowed",
+          "title": "Widowed"
+        },
+        {
+          "const": "divorced",
+          "title": "Divorced"
+        }
+      ]
+    },
+    "living_situation": {
+      "oneOf": [
+        {
+          "const": "not_yet",
+          "title": "Do not live together yet (engaged)"
+        },
+        {
+          "const": "living_together",
+          "title": "Living together"
+        },
+        {
+          "const": "living_separately",
+          "title": "Living separately"
+        }
+      ]
+    },
+    "birth_control": {
+      "oneOf": [
+        {
+          "const": "pill",
+          "title": "Pill"
+        },
+        {
+          "const": "implant",
+          "title": "Implant"
+        },
+        {
+          "const": "IUD",
+          "title": "IUD"
+        },
+        {
+          "const": "food",
+          "title": "Special food"
+        },
+        {
+          "const": "local_medicine",
+          "title": "Local medicine"
+        },
+        {
+          "const": "condom",
+          "title": "Condom"
+        },
+        {
+          "const": "other",
+          "title": "Other"
+        }
+      ]
+    },
+    "birth_control_reason": {
+      "oneOf": [
+        {
+          "const": "increase_birth_interval",
+          "title": "Increase inter-birth interval"
+        },
+        {
+          "const": "no_child_before_marriage",
+          "title": "No children before marriage"
+        },
+        {
+          "const": "no_chilren_anymore",
+          "title": "No children anymore"
+        },
+        {
+          "const": "other",
+          "title": "Other"
+        }
+      ]
+    }
+  },
+  "if": {
+    "properties": {
+      "p_mrh_consent_read": {
+        "const": "yes"
+      }
+    },
+    "required": [
+      "p_mrh_consent_read"
+    ]
+  },
+  "then": {
+    "required": [
+      "p_mrh_consent_yes"
+    ]
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "type": "SwipeLayout",
+  "options": {
+    "headerTitle": "Anthropometrics",
+    "headerFields": [],
+    "labelLayout": "stacked"
+  },
+  "elements": [
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "Visiting: {{data.p_names}}, Date of visit: {{data.obsdate}}",
+          "html": false
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "<h2>Height</h2>",
+          "html": true
+        },
+        {
+          "type": "Label",
+          "text": "AM.1. Height measure 1 (cm):",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_met_height1"
+        },
+        {
+          "type": "Label",
+          "text": "AM.2. Height measure 2 (cm):",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_met_height2"
+        },
+        {
+          "type": "Label",
+          "text": "AM.3. Height measure 3 (cm):",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_met_height3"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "<h2>Weight</h2>",
+          "html": true
+        },
+        {
+          "type": "Label",
+          "text": "AM.4. Weight measure 1 (kg):",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_met_weight1"
+        },
+        {
+          "type": "Label",
+          "text": "AM.5. Weight measure 2 (kg):",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_met_weight2"
+        },
+        {
+          "type": "Label",
+          "text": "AM.6. Weight measure 3 (kg):",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_met_weight3"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "<h2>Grip strength</h2>",
+          "html": true
+        },
+        {
+          "type": "Label",
+          "text": "AM.7. Grip measure right hand 1 (kg):",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_met_grip_right1"
+        },
+        {
+          "type": "Label",
+          "text": "AM.8. Grip measure left hand 1 (kg):",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_met_grip_left1"
+        },
+        {
+          "type": "Label",
+          "text": "AM.9. Grip measure right hand 2 (kg):",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_met_grip_right2"
+        },
+        {
+          "type": "Label",
+          "text": "AM.10. Grip measure left hand 2 (kg):",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_met_grip_left2"
+        },
+        {
+          "type": "Label",
+          "text": "AM.11. Grip measure right hand 3 (kg):",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_met_grip_right3"
+        },
+        {
+          "type": "Label",
+          "text": "AM.12. Grip measure left hand 3 (kg):",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_met_grip_left3"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "<h2>MUAC</h2>",
+          "html": true
+        },
+        {
+          "type": "Label",
+          "text": "AM.13. MUAC measure 1 (cm):",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_met_muac1"
+        },
+        {
+          "type": "Label",
+          "text": "AM.14. MUAC measure 2 (cm):",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_met_muac2"
+        },
+        {
+          "type": "Label",
+          "text": "AM.15. MUAC measure 3 (cm):",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_met_muac3"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "<h2>Notes</h2>",
+          "html": true
+        },
+        {
+          "type": "Label",
+          "text": "AM.16. Notes:",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_met_note_survey",
+          "options": {
+            "multi": true
+          }
+        }
+      ]
+    }
+  ]
+}

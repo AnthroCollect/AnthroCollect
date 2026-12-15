@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/sapiens.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Testbed for custom Survey prompts</title>
+    <!-- Material-UI Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+        background-color: #f5f5f5;
+        color: rgba(0, 0, 0, 0.87);
+        line-height: 1.5;
+        min-height: 100vh;
+        padding: 0;
+        padding-top: 64px;
+      }
+
+      .navbar {
+        background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+        color: #fff;
+        padding: 16px 24px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        z-index: 1100;
+        box-shadow: 0px 2px 4px -1px rgba(0,0,0,0.2), 0px 4px 5px 0px rgba(0,0,0,0.14), 0px 1px 10px 0px rgba(0,0,0,0.12);
+      }
+
+      .navbar-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+      }
+
+      .navbar h1 {
+        font-size: 1.5rem;
+        font-weight: 500;
+        line-height: 1.6;
+        margin: 0;
+        letter-spacing: 0.0075em;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+
+      .info-section {
+        background: #fff;
+        border-radius: 12px;
+        padding: 24px;
+        margin-bottom: 24px;
+        box-shadow: 0px 2px 4px -1px rgba(0,0,0,0.2), 0px 4px 5px 0px rgba(0,0,0,0.14), 0px 1px 10px 0px rgba(0,0,0,0.12);
+      }
+
+      .info-section h2 {
+        font-size: 1.5rem;
+        font-weight: 500;
+        margin-bottom: 16px;
+        color: rgba(0, 0, 0, 0.87);
+      }
+
+      .info-section p {
+        font-size: 1rem;
+        font-weight: 400;
+        color: rgba(0, 0, 0, 0.6);
+        margin-bottom: 16px;
+        line-height: 1.75;
+      }
+
+      .info-section p:last-child {
+        margin-bottom: 0;
+      }
+
+      .control-section {
+        background: linear-gradient(135deg, #fff 0%, #f5f5f5 100%);
+        border-radius: 12px;
+        padding: 24px;
+        margin-bottom: 24px;
+        box-shadow: 0px 2px 4px -1px rgba(0,0,0,0.2), 0px 4px 5px 0px rgba(0,0,0,0.14), 0px 1px 10px 0px rgba(0,0,0,0.12);
+      }
+
+      .control-section h3 {
+        font-size: 1.25rem;
+        font-weight: 500;
+        margin-bottom: 16px;
+        color: rgba(0, 0, 0, 0.87);
+      }
+
+      .input-group {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .mui-textfield {
+        flex: 1;
+        min-width: 200px;
+        position: relative;
+      }
+
+      .mui-textfield input {
+        width: 100%;
+        padding: 16.5px 14px;
+        font-size: 1rem;
+        border: 1px solid rgba(0, 0, 0, 0.23);
+        border-radius: 4px;
+        background-color: #fff;
+        transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        font-family: inherit;
+      }
+
+      .mui-textfield input:focus {
+        outline: none;
+        border-color: #1976d2;
+        border-width: 2px;
+        box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+      }
+
+      .mui-textfield input:disabled {
+        background-color: rgba(0, 0, 0, 0.06);
+        color: rgba(0, 0, 0, 0.38);
+        cursor: not-allowed;
+      }
+
+      .mui-button {
+        padding: 10px 22px;
+        font-size: 0.9375rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        border-radius: 4px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s ease-in-out;
+        font-family: inherit;
+        letter-spacing: 0.02857em;
+        box-shadow: 0px 3px 1px -2px rgba(0,0,0,0.2), 0px 2px 2px 0px rgba(0,0,0,0.14), 0px 1px 5px 0px rgba(0,0,0,0.12);
+      }
+
+      .mui-button:hover {
+        box-shadow: 0px 2px 4px -1px rgba(0,0,0,0.2), 0px 4px 5px 0px rgba(0,0,0,0.14), 0px 1px 10px 0px rgba(0,0,0,0.12);
+        transform: translateY(-1px);
+      }
+
+      .mui-button:active {
+        box-shadow: 0px 5px 5px -3px rgba(0,0,0,0.2), 0px 8px 10px 1px rgba(0,0,0,0.14), 0px 3px 14px 2px rgba(0,0,0,0.12);
+        transform: translateY(0);
+      }
+
+      .mui-button-primary {
+        background-color: #1976d2;
+        color: #fff;
+      }
+
+      .mui-button-primary:hover {
+        background-color: #1565c0;
+      }
+
+      .mui-button-secondary {
+        background-color: #dc004e;
+        color: #fff;
+      }
+
+      .mui-button-secondary:hover {
+        background-color: #c51162;
+      }
+
+      .result-section {
+        background: #fff;
+        border-radius: 12px;
+        padding: 24px;
+        margin-bottom: 24px;
+        box-shadow: 0px 2px 4px -1px rgba(0,0,0,0.2), 0px 4px 5px 0px rgba(0,0,0,0.14), 0px 1px 10px 0px rgba(0,0,0,0.12);
+      }
+
+      .result-section h3 {
+        font-size: 1.25rem;
+        font-weight: 500;
+        margin-bottom: 16px;
+        color: rgba(0, 0, 0, 0.87);
+      }
+
+      .result-display {
+        background-color: rgba(0, 0, 0, 0.06);
+        border: 1px solid rgba(0, 0, 0, 0.23);
+        border-radius: 4px;
+        padding: 12px;
+        font-family: 'Courier New', monospace;
+        font-size: 0.875rem;
+        color: rgba(0, 0, 0, 0.87);
+        word-break: break-all;
+        min-height: 60px;
+        max-height: 200px;
+        overflow-y: auto;
+      }
+
+      .divider {
+        height: 1px;
+        background-color: rgba(0, 0, 0, 0.12);
+        margin: 24px 0;
+        border: none;
+      }
+
+      @media (max-width: 600px) {
+        body {
+          padding-top: 56px;
+        }
+
+        .container {
+          padding: 16px;
+        }
+
+        .navbar {
+          padding: 12px 16px;
+        }
+
+        .navbar h1 {
+          font-size: 1.25rem;
+        }
+
+        .input-group {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .mui-textfield {
+          min-width: 100%;
+        }
+
+        .mui-button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="navbar-content">
+        <h1>Testbed for Custom Survey Prompts</h1>
+      </div>
+    </nav>
+
+    <div class="container">
+      <!-- Information Section -->
+      <div class="info-section">
+        <h2>Architecture Overview</h2>
+        <p>
+          The Survey prompts are constructed using <strong>Backbone.js</strong>, <strong>Bootstrap</strong> and <strong>Handlebars</strong> templates.
+        </p>
+        <p>
+          The custom Tables application is built in precompiled <strong>React</strong> and <strong>Material-UI (MUI)</strong>.
+        </p>
+        <p>
+          To ensure the highest degree of reusability, the strategy for dealing with advanced app-specific prompt types - e.g. a person search, picture gallery, etc. - is to inject these in an <strong>IFrame</strong> object into the Survey prompt and posting messages between the two windows.
+        </p>
+      </div>
+
+      <div class="info-section">
+        <h2>Implementation Details</h2>
+        <p>
+          The individual prompts have to be self-contained React pages. This page roughly simulates the environment provided by Survey.
+        </p>
+      </div>
+
+      <!-- Control Section -->
+      <div class="control-section">
+        <h3>Data to Post to Control</h3>
+        <div class="input-group">
+          <div class="mui-textfield">
+            <input type="text" id="dataToSend" placeholder="Enter data to send (e.g., ranking history)" />
+          </div>
+          <button class="mui-button mui-button-primary" onclick="postCustomMsg()">Post</button>
+          <button class="mui-button mui-button-secondary" onclick="validate()">Next</button>
+        </div>
+      </div>
+
+      <!-- Result Section -->
+      <div class="result-section">
+        <h3>Result</h3>
+        <div class="result-display" id="theInputBox" contenteditable="false">
+          <!-- Result will be displayed here -->
+        </div>
+        <p style="margin-top: 12px; font-size: 0.875rem; color: rgba(0, 0, 0, 0.6);">
+          Example format: <code style="background: rgba(0,0,0,0.06); padding: 2px 4px; border-radius: 2px;">["uuid:2fa480b1-6abf-4537-ac0f-6494b47f2ddc>uuid:39748e65-34f6-4c40-80a4-766e16c53adb", ...]</code>
+        </p>
+      </div>
+
+      <hr class="divider" />
+
+      <!-- START OF CUSTOM PROMPT -->
+      <div id="iframe-container"></div>
+      <!-- END OF CUSTOM PROMPT -->
+    </div>
+
+    <script>     
+      let dirty = false;
+      let iframe = null;
+
+      function validate() {
+        if (dirty) {
+          console.log("Ranking has changed and needs to be synchronized");
+          alert("Ranking has changed and needs to be synchronized - please click 'Done'");
+          return false;
+        } 
+        
+        // No more messages will be processed - remove the iframe and the event listener
+        if (iframe?.parentNode) iframe.parentNode.removeChild(iframe);
+        window.removeEventListener('message', handleMessage, false);
+        
+        console.log("Results are clean and ready to be used:", document.getElementById("theInputBox").textContent);        
+        return true;
+      }
+
+      function postCustomMsg() {
+        // This function can be extended to post custom messages
+        console.log("Post custom message clicked");
+      }
+
+      function requestResult() {
+        var msg = {
+          source : "sapiens-survey-prompt" ,
+          msgType: 'request_result',
+        }
+        console.log(`Posting to iframe: ${JSON.stringify(msg)}`);
+        if (iframe && iframe.contentWindow) {
+          iframe.contentWindow.postMessage(msg, iframe.src);
+        }
+      }
+
+      function postSettingsToIframe() {
+        const dbVal = document.getElementById('dataToSend').value;
+        const resultBox = document.getElementById("theInputBox");
+        if (resultBox) {
+          resultBox.textContent = dbVal;
+        }
+        var msg = {
+          source : "sapiens-survey-prompt" ,
+          msgType: 'init_ranker',
+          p_id: 'uuid:0e90bdbb-6f95-4397-969b-c7a13fc24f67', 
+          age_min: 15, 
+          age_max: 40, 
+          sex: 'male', 
+          scope: 'village', 
+          dbValue: dbVal,
+          promptText: 'Please rank the following persons from most to least similar'
+        }
+        console.log(`Posting to iframe: ${JSON.stringify(msg)}`);
+
+        if (iframe && iframe.contentWindow) {
+          iframe.contentWindow.postMessage(msg, iframe.src);
+        }
+      }
+
+      function displayFrame() {
+        // Create a new iframe element
+        iframe = document.createElement('iframe');
+
+        // Set the source URL of the iframe
+        let url = '';
+        //url = 'http://localhost:8635/default/config/assets/dist/index.html#/search';
+        //url = '../survey_prompts/searchPerson.html'
+        //url = 'http://127.0.0.1:5173/default/config/assets/dist#/survey/search';
+        url = 'http://localhost:5173/default/config/assets/dist#/survey/ranker';
+        iframe.src = url;
+
+        // Style the iframe to match MUI design
+        iframe.style.width = '100%';
+        iframe.style.height = '900px';
+        iframe.style.border = 'none';
+        iframe.style.borderRadius = '12px';
+        iframe.style.boxShadow = '0px 2px 4px -1px rgba(0,0,0,0.2), 0px 4px 5px 0px rgba(0,0,0,0.14), 0px 1px 10px 0px rgba(0,0,0,0.12)';
+        iframe.style.background = '#fff';
+
+        // Append the iframe to the container
+        const container = document.getElementById('iframe-container');
+        if (container) {
+          container.appendChild(iframe);
+        } else {
+          document.body.appendChild(iframe);
+        }
+
+        return iframe;
+      }
+
+      function handleMessage(event) {
+        if (event.origin !== top.location.origin) return;
+        if (event?.data?.source !== "sapiens-survey-prompt") return;
+        
+        console.log(event);
+        switch (event.data.msgType) {
+          case 'ranker_ready':
+            console.log("Iframe is ready");
+            postSettingsToIframe();
+            break;
+          case 'ranking_complete':
+            console.log("Ranking complete");
+            break;
+          case 'ranking_changed':
+            console.log("Ranking changed");
+            dirty = true;
+            break;
+          case 'ranking_result':
+            console.log("Ranking result");
+            var result = event.data?.result;
+            console.log("Received result: ", result);
+            const resultBox = document.getElementById("theInputBox");
+            if (resultBox) {
+              resultBox.textContent = result;
+            }
+            dirty = false;
+            break;
+        }
+      }
+
+      // Initialize iframe
+      iframe = displayFrame();
+
+      // Listen for messages from the iframe
+      window.addEventListener('message', handleMessage, false);
+    </script>
+  </body>
+</html>

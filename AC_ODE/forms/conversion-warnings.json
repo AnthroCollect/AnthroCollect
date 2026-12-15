@@ -1,0 +1,20 @@
+[
+  {
+    "formType": "household",
+    "category": "type-skip",
+    "message": "Skipped geopoint field during conversion",
+    "detail": {
+      "field": "hh_gps",
+      "type": "geopoint"
+    }
+  },
+  {
+    "formType": "household",
+    "category": "type-skip",
+    "message": "Skipped geopoint field during conversion",
+    "detail": {
+      "field": "hh_gps",
+      "type": "geopoint"
+    }
+  }
+]

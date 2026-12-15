@@ -1,0 +1,153 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "obsdate": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Obsdate",
+      "description": "Date and time when this form was started",
+      "readOnly": true
+    },
+    "p_met_height1": {
+      "type": "string",
+      "title": "Height measure 1",
+      "description": "",
+      "readOnly": false
+    },
+    "p_met_height2": {
+      "type": "string",
+      "title": "Height measure 2",
+      "description": "",
+      "readOnly": false
+    },
+    "p_met_height3": {
+      "type": "string",
+      "title": "Height measure 3",
+      "description": "",
+      "readOnly": false
+    },
+    "p_met_weight1": {
+      "type": "string",
+      "title": "Weight measure 1",
+      "description": "",
+      "readOnly": false
+    },
+    "p_met_weight2": {
+      "type": "string",
+      "title": "Weight measure 2",
+      "description": "",
+      "readOnly": false
+    },
+    "p_met_weight3": {
+      "type": "string",
+      "title": "Weight measure 3",
+      "description": "",
+      "readOnly": false
+    },
+   "p_met_grip_right1": {
+      "type": "string",
+      "title": "Grip measure right 1",
+      "description": "",
+      "readOnly": false
+    },
+    "p_met_grip_left1": {
+      "type": "string",
+      "title": "Grip measure left 1",
+      "description": "",
+      "readOnly": false
+    },
+    "p_met_grip_right2": {
+      "type": "string",
+      "title": "Grip measure right 2",
+      "description": "",
+      "readOnly": false
+    },
+    "p_met_grip_left2": {
+      "type": "string",
+      "title": "Grip measure left 2",
+      "description": "",
+      "readOnly": false
+    },
+   "p_met_grip_right3": {
+      "type": "string",
+      "title": "Grip measure right 3",
+      "description": "",
+      "readOnly": false
+    },
+    "p_met_grip_left3": {
+      "type": "string",
+      "title": "Grip measure left 3",
+      "description": "",
+      "readOnly": false
+    },
+    "p_met_muac1": {
+      "type": "string",
+      "title": "MUAC measure 1",
+      "description": "",
+      "readOnly": false
+    },
+    "p_met_muac2": {
+      "type": "string",
+      "title": "MUAC measure 2",
+      "description": "",
+      "readOnly": false
+    },
+    "p_met_muac3": {
+      "type": "string",
+      "title": "MUAC measure 3",
+      "description": "",
+      "readOnly": false
+    },
+   
+    "p_met_note_survey": {
+      "type": "string",
+      "title": "Measure Note Survey",
+      "description": "",
+      "maxLength": 2000,
+      "readOnly": false
+    },
+    "p_id": {
+      "type": "string",
+      "title": "Id",
+      "description": "",
+      "readOnly": true
+    },
+    "p_sex": {
+      "type": "string",
+      "title": "Sex",
+      "description": "",
+      "readOnly": true
+    },
+    "p_dob": {
+      "type": "string",
+      "title": "Dob",
+      "description": "",
+      "readOnly": true
+    },
+    "p_names": {
+      "type": "string",
+      "title": "Names",
+      "description": "",
+      "readOnly": true
+    },
+    "p_clan": {
+      "type": "string",
+      "title": "Clan",
+      "description": "",
+      "readOnly": true
+    },
+    "p_num": {
+      "type": "string",
+      "title": "Num",
+      "description": "",
+      "readOnly": true
+    },
+    "obsdate_display": {
+      "type": "string",
+      "title": "Obsdate Display",
+      "description": "",
+      "readOnly": true
+    }
+  } 
+}

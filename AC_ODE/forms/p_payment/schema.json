@@ -1,0 +1,172 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "obsdate": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Obsdate",
+      "description": "Date and time when this form was started",
+      "readOnly": true
+    },
+    "p_pay_researcher_name": {
+      "type": "string",
+      "title": "Pay Researcher Name",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/researcher_list",
+      "readOnly": false
+    },
+    "p_pay_assistant_name": {
+      "type": "string",
+      "title": "Pay Assistant Name",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/assistant_list",
+      "readOnly": false
+    },
+    "p_pay_survey": {
+      "type": "array",
+      "title": "Pay Survey",
+      "description": "",
+      "items": {
+        "type": "string",
+        "$ref": "#/$defs/surveys"
+      },
+      "uniqueItems": true,
+      "readOnly": false
+    },
+    "p_pay_amount": {
+      "type": "array",
+      "title": "Pay Amount",
+      "description": "",
+      "items": {
+        "type": [
+          "string",
+          "integer"
+        ],
+        "$ref": "#/$defs/amount"
+      },
+      "uniqueItems": true,
+      "readOnly": false
+    },
+    "p_pay_amount_other": {
+      "type": "string",
+      "title": "Pay Amount Other",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_pay_note_survey": {
+      "type": "string",
+      "title": "Pay Note Survey",
+      "description": "",
+      "maxLength": 2000,
+      "readOnly": false
+    },
+    "p_id": {
+      "type": "string",
+      "title": "Id",
+      "description": "",
+      "readOnly": true
+    },
+    "p_sex": {
+      "type": "string",
+      "title": "Sex",
+      "description": "",
+      "readOnly": true
+    },
+    "p_dob": {
+      "type": "string",
+      "title": "Dob",
+      "description": "",
+      "readOnly": true
+    },
+    "p_names": {
+      "type": "string",
+      "title": "Names",
+      "description": "",
+      "readOnly": true
+    },
+    "p_clan": {
+      "type": "string",
+      "title": "Clan",
+      "description": "",
+      "readOnly": true
+    },
+    "p_num": {
+      "type": "string",
+      "title": "Num",
+      "description": "",
+      "readOnly": true
+    },
+    "obsdate_display": {
+      "type": "string",
+      "title": "Obsdate Display",
+      "description": "",
+      "readOnly": true
+    },
+    "p_pay_assisant_name": {
+      "type": "string",
+      "title": "Pay Assisant Name",
+      "description": "",
+      "readOnly": true
+    },
+    "p_pay_date": {
+      "type": "string",
+      "title": "Pay Date",
+      "description": "",
+      "readOnly": true
+    }
+  },
+  "required": [],
+  "title": "Payment",
+  "$defs": {
+    "surveys": {
+      "oneOf": [
+        {
+          "const": "household",
+          "title": "New household"
+        },
+        {
+          "const": "hh_person",
+          "title": "Register person"
+        },
+        {
+          "const": "hh_hut",
+          "title": "Structure"
+        },
+        {
+          "const": "p_kinship",
+          "title": "Kinship"
+        },
+        {
+          "const": "p_marital_repro_history",
+          "title": "Marital history"
+        },
+        {
+          "const": "p_ranking_status",
+          "title": "Ranking status"
+        },
+       {
+          "const": "p_anthropometrics",
+          "title": "Anthropometrics (measures)"
+        }
+      ]
+    },
+    "amount": {
+      "oneOf": [
+        {
+          "const": "amount_1",
+          "title": "Amount 1"
+        },
+        {
+          "const": "amount_2",
+          "title": "Amount 2"
+        },
+        {
+          "const": "amount_3",
+          "title": "Amount 3"
+        }
+      ]
+    }
+  }
+}

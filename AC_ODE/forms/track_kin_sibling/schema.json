@@ -1,0 +1,152 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "p_kin_sibling_id": {
+      "type": "string",
+      "format": "select-person",
+      "title": "Kin Sibling Id",
+      "description": "Select a person",
+      "readOnly": false
+    },
+    "p_kin_sibling_name": {
+      "type": "string",
+      "title": "Kin Sibling Name",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_kin_sibling_sex": {
+      "type": "string",
+      "title": "Kin Sibling Sex",
+      "description": "",
+      "$ref": "#/$defs/mf",
+      "readOnly": false
+    },
+    "p_kin_sibling_within_community": {
+      "type": "string",
+      "title": "Kin Sibling Within Community",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/yesno",
+      "readOnly": false
+    },
+    "p_kin_sibling_outside_community": {
+      "type": "string",
+      "title": "Kin Sibling Outside Community",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/villages",
+      "readOnly": false
+    },
+    "p_kin_sibling_outside_community_other": {
+      "type": "string",
+      "title": "Kin Sibling Outside Community Other",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_kin_sibling_married": {
+      "type": "string",
+      "title": "Kin Sibling Married",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/yesno",
+      "readOnly": false
+    },
+    "p_kin_sibling_spouse_nb": {
+      "type": "integer",
+      "title": "Kin Sibling Spouse Nb",
+      "description": "",
+      "minimum": 0,
+      "readOnly": false
+    },
+    "p_id": {
+      "type": "string",
+      "title": "Id",
+      "description": "",
+      "readOnly": true
+    },
+    "linked_track_kin_sibling_spouse": {
+      "type": [
+        "array",
+        "string"
+      ],
+      "format": "sub-observation",
+      "title": "Track Kin Sibling Spouse Query",
+      "description": "Linked spouse records for this sibling",
+      "linkedForm": "track_kin_sibling_spouse",
+      "parentKey": "p_kin_sibling_id",
+      "parentValuePath": "p_kin_sibling_id",
+      "displayField": "p_kin_sibling_spouse_display",
+      "allowDelete": true,
+      "columns": [
+        {
+          "key": "p_kin_sibling_spouse_display",
+          "label": "Spouse"
+        },
+        {
+          "key": "p_kin_sibling_spouse_name",
+          "label": "Name (typed)"
+        },
+        {
+          "key": "p_kin_sibling_id",
+          "label": "Sibling Id"
+        }
+      ],
+      "subObservationInitValues": {
+        "p_kin_sibling_id": "{{parentValue}}"
+      }
+    },
+    "track_kin_sibling_spouse_query": {
+      "type": [
+        "array",
+        "string"
+      ],
+      "format": "sub-observation",
+      "title": "Track Kin Sibling Spouse Query",
+      "description": "Compatibility alias for linked spouse records",
+      "linkedForm": "track_kin_sibling_spouse",
+      "parentKey": "p_kin_sibling_id",
+      "parentValuePath": "p_kin_sibling_id",
+      "displayField": "p_kin_sibling_spouse_display",
+      "allowDelete": true,
+      "columns": [
+        {
+          "key": "p_kin_sibling_spouse_display",
+          "label": "Spouse"
+        },
+        {
+          "key": "p_kin_sibling_spouse_name",
+          "label": "Name (typed)"
+        },
+        {
+          "key": "p_kin_sibling_id",
+          "label": "Sibling Id"
+        }
+      ],
+      "subObservationInitValues": {
+        "p_kin_sibling_id": "{{parentValue}}"
+      }
+    },
+    "p_kin_sibling_display": {
+      "type": "string",
+      "title": "Kin Sibling Display",
+      "description": "",
+      "readOnly": true
+    }
+  },
+  "required": [],
+  "title": "track_kin_sibling",
+  "$defs": {
+    "mf": {
+      "oneOf": [
+        {
+          "const": "male",
+          "title": "Man"
+        },
+        {
+          "const": "female",
+          "title": "Woman"
+        }
+      ]
+    }
+  }
+}

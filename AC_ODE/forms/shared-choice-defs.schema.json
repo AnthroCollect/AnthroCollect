@@ -1,0 +1,84 @@
+{
+  "$id": "forms/shared-choice-defs.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "Form authors: how to use, add, and reference these lists — see forms/CHOICE_LISTS_GUIDE.md (shared + dynamic choice lists).",
+  "$defs": {
+    "yesno": {
+      "oneOf": [
+        {
+          "const": "yes",
+          "title": "Yes"
+        },
+        {
+          "const": "no",
+          "title": "No"
+        }
+      ]
+    },
+    "researcher_list": {
+      "oneOf": [
+        {
+          "const": "researcher1",
+          "title": "Researcher 1"
+        },
+        {
+          "const": "researcher2",
+          "title": "Researcher 2"
+        },        
+        {
+          "const": "researcher3",
+          "title": "Researcher 3"
+        }
+      ]
+    },
+    "assistant_list": {
+      "oneOf": [
+        {
+          "const": "assist1",
+          "title": "Assistant 1"
+        },
+        {
+          "const": "assist2",
+          "title": "Assistant 2"
+        },
+        {
+          "const": "none",
+          "title": "None"
+        }
+      ]
+    },
+    "villages": {
+      "oneOf": [
+        {
+          "const": "village1",
+          "title": "Village 1"
+        },
+        {
+          "const": "village2",
+          "title": "Village 2"
+        },
+        {
+          "const": "village3",
+          "title": "Village 3"
+        }
+      ]
+    },
+   "rating3": {
+   "type": "integer",
+     "oneOf": [
+      { "const": 1, "title": "1 - No" },
+      { "const": 2, "title": "2 - Sometimes" },
+      { "const": 3, "title": "3 - Yes" }
+      ]
+    },
+  "agree4": {
+    "type": "integer",
+    "oneOf": [
+      { "const": 1, "title": "Strongly disagree" },
+      { "const": 2, "title": "Disagree" },
+      { "const": 3, "title": "Agree" },
+      { "const": 4, "title": "Strongly agree" }
+    ]
+  }
+  }
+}

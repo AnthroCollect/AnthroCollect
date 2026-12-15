@@ -1,0 +1,100 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "p_mrh_past_husband_id": {
+      "type": "string",
+      "format": "select-person",
+      "title": "Mrh Past Husband Id",
+      "description": "Select a person",
+      "readOnly": false
+    },
+    "p_mrh_past_husband_name": {
+      "type": "string",
+      "title": "Mrh Past Husband Name",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_mrh_past_husband_end_reason": {
+      "type": "array",
+      "title": "Mrh Past Husband End Reason",
+      "description": "",
+      "items": {
+        "type": "string",
+        "$ref": "#/$defs/wedding_ended"
+      },
+      "uniqueItems": true,
+      "readOnly": false
+    },
+    "p_mrh_past_husband_end_reason_other": {
+      "type": "string",
+      "title": "Mrh Past Husband End Reason Other",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_mrh_past_husband_wife": {
+      "type": "integer",
+      "title": "Mrh Past Husband Wife",
+      "description": "",
+      "minimum": 0,
+      "readOnly": false
+    },
+    "p_mrh_past_husband_wife_nb": {
+      "type": "integer",
+      "title": "Mrh Past Husband Wife Nb",
+      "description": "",
+      "minimum": 0,
+      "readOnly": false
+    },
+    "p_id": {
+      "type": "string",
+      "title": "Id",
+      "description": "",
+      "readOnly": true
+    },
+    "p_mrh_past_husband_display": {
+      "type": "string",
+      "title": "Mrh Past Husband Display",
+      "description": "",
+      "readOnly": true
+    }
+  },
+  "required": [],
+  "title": "track_mrh_past_husband",
+  "$defs": {
+    "wedding_ended": {
+      "oneOf": [
+        {
+          "const": "died",
+          "title": "Died"
+        },
+        {
+          "const": "disapeared",
+          "title": "Disapeared"
+        },
+        {
+          "const": "left",
+          "title": "Left"
+        },
+        {
+          "const": "infidelity",
+          "title": "Infidelity"
+        },
+        {
+          "const": "domestic_abuse",
+          "title": "Domestic abuse"
+        },
+        {
+          "const": "reproductive_issues",
+          "title": "Reproductive issues"
+        },
+        {
+          "const": "other",
+          "title": "Other"
+        }
+      ]
+    }
+  }
+}

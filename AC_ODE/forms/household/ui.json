@@ -1,0 +1,329 @@
+{
+  "type": "SwipeLayout",
+  "elements": [
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "Date of visit: {{data.obsdate}} in {{data.village}}. <br/>Suggested number for this household: {{data.suggested_hh_num}}",
+          "html": true,
+          "options": {
+            "html": true,
+            "format": "html"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "A.0. Unique identifier of this household in {{data.village}} <br/>Suggested number for this household:<b style=\"color:blue;\"> {{data.suggested_hh_num}} </b>",
+          "html": true,
+          "options": {
+            "html": true,
+            "format": "html"
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/hh_number"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "A.1. Village/community name of the household:",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/hh_village_name",
+          "options": {
+            "autocomplete": true
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "A.2. Who is collecting the data?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/hh_researcher_name",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "A.3. Who is translating the survey?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/hh_assistant_name",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "A.4. Who is providing the information?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/hh_informant"
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "A.5. <br/><b>READ AND EXPLAIN CONSENT</b><br/>",
+          "html": true,
+          "options": {
+            "html": true,
+            "format": "html"
+          }
+        },
+        {
+          "type": "Label",
+          "text": "A.7. Did you read the consent statement to the participant?",
+          "html": false
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/hh_consent_read",
+          "options": {
+            "format": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "A.8. Did the participant consent to make the survey?",
+          "html": false,
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/hh_consent_read",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/hh_consent_yes",
+          "options": {
+            "format": "radio"
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/hh_consent_read",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "A.9. Who is the senior male of this household?",
+          "html": false,
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/hh_consent_yes",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/hoh_male",
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/hh_consent_yes",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "A.9.a. Find {{data.hoh_male}} by entering their name again:",
+          "html": false,
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/hh_consent_yes",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_hoh_male_id",
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/hh_consent_yes",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "A.10. Who is the senior female of this household?",
+          "html": false,
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/hh_consent_yes",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/hoh_female",
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/hh_consent_yes",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "A.10.a. Find {{data.hoh_female}} by entering their name again:",
+          "html": false,
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/hh_consent_yes",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/p_hoh_female_id",
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/hh_consent_yes",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "A.11. Notes:",
+          "html": false,
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/hh_consent_yes",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/hh_note_survey",
+          "options": {
+            "multi": true
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/hh_consent_yes",
+              "schema": {
+                "const": "yes"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "options": {
+    "labelLayout": "stacked"
+  }
+}

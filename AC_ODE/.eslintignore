@@ -1,0 +1,10 @@
+node_modules
+dist
+build
+app-bundles
+*.log
+coverage
+.vscode
+.idea
+public
+

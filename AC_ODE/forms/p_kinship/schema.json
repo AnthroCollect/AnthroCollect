@@ -1,0 +1,145 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "obsdate": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Obsdate",
+      "description": "Date and time when this form was started",
+      "readOnly": true
+    },
+    "p_kin_survey_by": {
+      "type": "string",
+      "title": "Kin Survey By",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/yesno",
+      "readOnly": false
+    },
+    "p_kin_informant": {
+      "type": "string",
+      "format": "select-person",
+      "title": "Kin Informant",
+      "description": "Select a person",
+      "readOnly": false
+    },
+    "p_kin_informant_name": {
+      "type": "string",
+      "title": "Kin Informant Name",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_kin_sibling_nb": {
+      "type": "integer",
+      "title": "Kin Sibling Nb",
+      "description": "",
+      "minimum": 0,
+      "readOnly": false
+    },
+    "p_kin_note_survey": {
+      "type": "string",
+      "title": "Kin Note Survey",
+      "description": "",
+      "readOnly": false
+    },
+    "p_id": {
+      "type": "string",
+      "title": "Id",
+      "description": "",
+      "readOnly": true
+    },
+    "p_sex": {
+      "type": "string",
+      "title": "Sex",
+      "description": "",
+      "readOnly": true
+    },
+    "p_dob": {
+      "type": "string",
+      "title": "Dob",
+      "description": "",
+      "readOnly": true
+    },
+    "p_names": {
+      "type": "string",
+      "title": "Names",
+      "description": "",
+      "readOnly": true
+    },
+    "p_clan": {
+      "type": "string",
+      "title": "Clan",
+      "description": "",
+      "readOnly": true
+    },
+    "p_num": {
+      "type": "string",
+      "title": "Num",
+      "description": "",
+      "readOnly": true
+    },
+    "obsdate_display": {
+      "type": "string",
+      "title": "Obsdate Display",
+      "description": "",
+      "readOnly": true
+    },
+    "p_kin_informant_display": {
+      "type": "string",
+      "title": "Kin Informant Display",
+      "description": "",
+      "readOnly": true
+    },
+    "linked_track_kin_mother": {
+      "type": [
+        "array",
+        "string"
+      ],
+      "format": "sub-observation",
+      "title": "Track Kin Mother Query",
+      "linkedForm": "track_kin_mother",
+      "parentKey": "p_id",
+      "parentValuePath": "p_id",
+      "displayField": "observationId",
+      "allowDelete": true,
+      "subObservationInitValues": {
+        "p_id": "{{parentValue}}"
+      }
+    },
+    "linked_track_kin_father": {
+      "type": [
+        "array",
+        "string"
+      ],
+      "format": "sub-observation",
+      "title": "Track Kin Father Query",
+      "linkedForm": "track_kin_father",
+      "parentKey": "p_id",
+      "parentValuePath": "p_id",
+      "displayField": "observationId",
+      "allowDelete": true,
+      "subObservationInitValues": {
+        "p_id": "{{parentValue}}"
+      }
+    },
+    "linked_track_kin_sibling": {
+      "type": [
+        "array",
+        "string"
+      ],
+      "format": "sub-observation",
+      "title": "Track Kin Sibling Query",
+      "linkedForm": "track_kin_sibling",
+      "parentKey": "p_id",
+      "parentValuePath": "p_id",
+      "displayField": "observationId",
+      "allowDelete": true,
+      "subObservationInitValues": {
+        "p_id": "{{parentValue}}"
+      }
+    }
+  },
+  "required": [],
+  "title": "Kinship"
+}

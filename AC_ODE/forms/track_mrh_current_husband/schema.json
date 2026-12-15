@@ -1,0 +1,87 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "p_mrh_husband_id": {
+      "type": "string",
+      "format": "select-person",
+      "title": "Mrh Husband Id",
+      "description": "Select a person",
+      "readOnly": false
+    },
+    "p_mrh_husband_name": {
+      "type": "string",
+      "title": "Mrh Husband Name",
+      "description": "",
+      "maxLength": 200,
+      "readOnly": false
+    },
+    "p_mrh_husband_alive": {
+      "type": "string",
+      "title": "Mrh Husband Alive",
+      "description": "",
+      "$ref": "forms/shared-choice-defs.schema.json#/$defs/yesno",
+      "readOnly": false
+    },
+    "p_mrh_number_wife_husband": {
+      "type": "integer",
+      "title": "Mrh Number Wife Husband",
+      "description": "",
+      "minimum": 0,
+      "readOnly": false
+    },
+    "p_mrh_number_marriage": {
+      "type": "integer",
+      "title": "Mrh Number Marriage",
+      "description": "",
+      "minimum": 0,
+      "readOnly": false
+    },
+    "p_mrh_husband_live": {
+      "type": "string",
+      "title": "Mrh Husband Live",
+      "description": "",
+      "$ref": "#/$defs/living_situation",
+      "readOnly": false
+    },
+    "p_mrh_husband_live_past": {
+      "type": "string",
+      "title": "Mrh Husband Live Past",
+      "description": "",
+      "$ref": "#/$defs/living_situation",
+      "readOnly": false
+    },
+    "p_id": {
+      "type": "string",
+      "title": "Id",
+      "description": "",
+      "readOnly": true
+    },
+    "p_mrh_husband_display": {
+      "type": "string",
+      "title": "Mrh Husband Display",
+      "description": "",
+      "readOnly": true
+    }
+  },
+  "required": [],
+  "title": "track_mrh_current_husband",
+  "$defs": {
+    "living_situation": {
+      "oneOf": [
+        {
+          "const": "not_yet",
+          "title": "Do not live together yet (engaged)"
+        },
+        {
+          "const": "living_together",
+          "title": "Living together"
+        },
+        {
+          "const": "living_separately",
+          "title": "Living separately"
+        }
+      ]
+    }
+  }
+}

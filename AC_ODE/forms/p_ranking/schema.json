@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "obsdate": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Obsdate",
+      "description": "Date and time when this form was started",
+      "readOnly": true
+    },
+    "ranking_for": {
+      "type": "string",
+      "title": "What are you ranking for?",
+      "oneOf": [
+        { "const": "status", "title": "Status" },
+        { "const": "leadership", "title": "Leadership" },
+        { "const": "age", "title": "Age" }
+      ],
+      "readOnly": false
+    },
+    "demo_ranking": {
+      "type": "string",
+      "title": "Rank People",
+      "description": "Click on the person you prefer in each pair to rank all people in the village",
+      "maxLength": 5000,
+      "readOnly": false,
+      "format": "ranking",
+      "sex": "all",
+      "scope": "village",
+      "age_min": 18,
+      "age_max": 150
+    },
+    "p_clan": {
+      "type": "string",
+      "title": "Clan",
+      "description": "",
+      "readOnly": true
+    },
+    "p_dob": {
+      "type": "string",
+      "title": "Dob",
+      "description": "",
+      "readOnly": true
+    },
+    "p_id": {
+      "type": "string",
+      "title": "Id",
+      "description": "",
+      "readOnly": true
+    },
+    "p_names": {
+      "type": "string",
+      "title": "Names",
+      "description": "",
+      "readOnly": true
+    },
+    "p_sex": {
+      "type": "string",
+      "title": "Sex",
+      "description": "",
+      "readOnly": true
+    },
+    "p_num": {
+      "type": "string",
+      "title": "Num",
+      "description": "",
+      "readOnly": true
+    }
+  },
+  "required": ["ranking_for"],
+  "title": "Ranking everyone"
+}
