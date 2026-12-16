@@ -28,9 +28,9 @@ Configure these repository secrets:
 
 | Secret | Purpose |
 | --- | --- |
-| `DEV_SYNK_URI` | Synkronus server API URL |
-| `DEV_SYNK_ADMIN` | Synkronus username |
-| `DEV_SYNK_PASSWORD` | Synkronus password |
+| `SYNK_URI` | Synkronus server API URL |
+| `SYNK_USER` | Synkronus username |
+| `SYNK_PASSWORD` | Synkronus password |
 
 CI and deployment extract `synk` from the public image `ghcr.io/opendataensemble/synkronus-cli:latest-pre-release`. Keep `SYNK_CLI_IMAGE` aligned in both workflows. The prerelease tag is mutable; reproducible CLI version pinning remains a follow-up.
 

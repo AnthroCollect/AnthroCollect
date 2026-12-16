@@ -42,14 +42,14 @@ else
 fi
 echo ""
 
-if [ -n "$DEV_SYNK_URI" ] && [ -n "$DEV_SYNK_ADMIN" ] && [ -n "$DEV_SYNK_PASSWORD" ]; then
-  echo -e "${YELLOW}Test 3: Optional login to ${DEV_SYNK_URI}...${NC}"
+if [ -n "$SYNK_URI" ] && [ -n "$SYNK_USER" ] && [ -n "$SYNK_PASSWORD" ]; then
+  echo -e "${YELLOW}Test 3: Optional login to ${SYNK_URI}...${NC}"
   read -p "Continue? (y/n) " -n 1 -r
   echo
   if [[ $REPLY =~ ^[Yy]$ ]]; then
     CONFIG_FILE="$(mktemp).yaml"
-    printf 'api:\n  url: %s\n  version: 1.0.0\n' "$DEV_SYNK_URI" > "$CONFIG_FILE"
-    if synk --config "$CONFIG_FILE" login -u "$DEV_SYNK_ADMIN" --password "$DEV_SYNK_PASSWORD"; then
+    printf 'api:\n  url: %s\n  version: 1.0.0\n' "$SYNK_URI" > "$CONFIG_FILE"
+    if synk --config "$CONFIG_FILE" login -u "$SYNK_USER" --password "$SYNK_PASSWORD"; then
       echo -e "${GREEN}✓ Login successful${NC}"
     else
       echo -e "${RED}✗ Login failed${NC}"
@@ -57,7 +57,7 @@ if [ -n "$DEV_SYNK_URI" ] && [ -n "$DEV_SYNK_ADMIN" ] && [ -n "$DEV_SYNK_PASSWOR
     fi
   fi
 else
-  echo -e "${YELLOW}Test 3: Skipping login (set DEV_SYNK_URI, DEV_SYNK_ADMIN, DEV_SYNK_PASSWORD to test)${NC}"
+  echo -e "${YELLOW}Test 3: Skipping login (set SYNK_URI, SYNK_USER, SYNK_PASSWORD to test)${NC}"
 fi
 echo ""
 

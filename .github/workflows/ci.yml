@@ -59,6 +59,6 @@ jobs:
     needs: [build, validate-deploy-pipeline]
     uses: ./.github/workflows/deploy-demo.yml
     secrets:
-      DEV_SYNK_URI: ${{ secrets.DEV_SYNK_URI }}
-      DEV_SYNK_ADMIN: ${{ secrets.DEV_SYNK_ADMIN }}
-      DEV_SYNK_PASSWORD: ${{ secrets.DEV_SYNK_PASSWORD }}
+      SYNK_URI: ${{ secrets.SYNK_URI }}
+      SYNK_USER: ${{ secrets.SYNK_USER }}
+      SYNK_PASSWORD: ${{ secrets.SYNK_PASSWORD }}

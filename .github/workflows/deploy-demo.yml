@@ -4,11 +4,11 @@ name: Deploy to Demo Server
 on:
   workflow_call:
     secrets:
-      DEV_SYNK_URI:
+      SYNK_URI:
         required: true
-      DEV_SYNK_ADMIN:
+      SYNK_USER:
         required: true
-      DEV_SYNK_PASSWORD:
+      SYNK_PASSWORD:
         required: true
 
 permissions:
@@ -85,9 +85,9 @@ jobs:
 
       - name: Deploy app bundle to demo server
         env:
-          DEV_SYNK_URI: ${{ secrets.DEV_SYNK_URI }}
-          DEV_SYNK_ADMIN: ${{ secrets.DEV_SYNK_ADMIN }}
-          DEV_SYNK_PASSWORD: ${{ secrets.DEV_SYNK_PASSWORD }}
+          SYNK_URI: ${{ secrets.SYNK_URI }}
+          SYNK_USER: ${{ secrets.SYNK_USER }}
+          SYNK_PASSWORD: ${{ secrets.SYNK_PASSWORD }}
         run: |
           set -euo pipefail
           ZIP_FILE="${{ steps.verify.outputs.zip_file }}"
@@ -95,14 +95,14 @@ jobs:
 
           echo "Starting deployment..."
           echo "Bundle: $ZIP_FILENAME"
-          echo "Server: $DEV_SYNK_URI"
+          echo "Server: $SYNK_URI"
 
           mkdir -p /tmp/synkronus-config
           CONFIG_FILE="/tmp/synkronus-config/demo.synkronus.cloud.yaml"
-          printf 'api:\n  url: %s\n  version: 1.0.0\n' "$DEV_SYNK_URI" > "$CONFIG_FILE"
+          printf 'api:\n  url: %s\n  version: 1.0.0\n' "$SYNK_URI" > "$CONFIG_FILE"
 
           echo "Authenticating to server..."
-          synk --config "$CONFIG_FILE" login -u "$DEV_SYNK_ADMIN" --password "$DEV_SYNK_PASSWORD"
+          synk --config "$CONFIG_FILE" login -u "$SYNK_USER" --password "$SYNK_PASSWORD"
           echo "Authentication successful"
 
           echo "Uploading app bundle..."
@@ -129,13 +129,13 @@ jobs:
 
       - name: Verify deployment status
         env:
-          DEV_SYNK_URI: ${{ secrets.DEV_SYNK_URI }}
-          DEV_SYNK_ADMIN: ${{ secrets.DEV_SYNK_ADMIN }}
-          DEV_SYNK_PASSWORD: ${{ secrets.DEV_SYNK_PASSWORD }}
+          SYNK_URI: ${{ secrets.SYNK_URI }}
+          SYNK_USER: ${{ secrets.SYNK_USER }}
+          SYNK_PASSWORD: ${{ secrets.SYNK_PASSWORD }}
         run: |
           CONFIG_FILE="/tmp/synkronus-config/demo.synkronus.cloud.yaml"
-          printf 'api:\n  url: %s\n  version: 1.0.0\n' "$DEV_SYNK_URI" > "$CONFIG_FILE"
-          synk --config "$CONFIG_FILE" login -u "$DEV_SYNK_ADMIN" --password "$DEV_SYNK_PASSWORD" > /dev/null
+          printf 'api:\n  url: %s\n  version: 1.0.0\n' "$SYNK_URI" > "$CONFIG_FILE"
+          synk --config "$CONFIG_FILE" login -u "$SYNK_USER" --password "$SYNK_PASSWORD" > /dev/null
           echo "Checking app bundle status..."
           synk --config "$CONFIG_FILE" app-bundle versions 2>/dev/null || echo "Note: versions command may not be available"
         continue-on-error: true
@@ -146,6 +146,6 @@ jobs:
           echo "DEPLOYMENT COMPLETED SUCCESSFULLY!"
           echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
           echo "Bundle: $(basename ${{ steps.verify.outputs.zip_file }})"
-          echo "Server: ${{ secrets.DEV_SYNK_URI }}"
+          echo "Server: ${{ secrets.SYNK_URI }}"
           echo "Time: $(date -u +'%Y-%m-%d %H:%M:%S UTC')"
           echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
