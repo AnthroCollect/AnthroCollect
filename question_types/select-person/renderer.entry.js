@@ -2,7 +2,7 @@
  * Select Person — ODE custom question type (format: "select-person")
  *
  * Observation mode (no config.people): loads hh_person (or config.formType) via Formulus
- * getFormulus().getObservations, fuzzy search with Fuse (bundled via npm run build:select-person-renderer), stores observationId.
+ * getFormulus().getObservations, fuzzy search with Fuse (bundled via pnpm run build:select-person-renderer), stores observationId.
  *
  * Static demo mode: config.people array with { id, name, ... } — stores id.
  *
@@ -10,7 +10,7 @@
  *
  * Keep Fuse keys/distance aligned with app/src/features/selectPerson/selectPersonConstants.js
  *
- * Source for esbuild — output: renderer.js (run from app/: npm run build:select-person-renderer).
+ * Source for esbuild — output: renderer.js (run from app/: pnpm run build:select-person-renderer).
  */
 
 import Fuse from 'fuse.js';

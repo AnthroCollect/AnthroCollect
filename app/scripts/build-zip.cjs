@@ -183,7 +183,7 @@ function copyBuildToApp(tempAppDir) {
   // Copy built files from app-bundles/app to tempAppDir
   if (!fs.existsSync(appOutDir)) {
     console.error(`Build output directory not found: ${appOutDir}`);
-    console.error('Make sure "npm run build" completed successfully');
+    console.error('Make sure "pnpm run build" completed successfully');
     process.exit(1);
   }
   

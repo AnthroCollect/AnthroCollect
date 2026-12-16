@@ -38,3 +38,6 @@ bundle/app/
 venv/
 __pycache__/
 *.pyc
+
+# Local issue drafts (not published to GitHub yet)
+/LOCAL_ISSUES.md

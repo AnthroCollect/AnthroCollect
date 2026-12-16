@@ -30,10 +30,10 @@
  * - prompt_types: maps to schema "format" only (no x-promptType in output)
  * - calculates, queries: merged into ext.json functions
  *
- * CLI / env (run from AnthroCollect/app: npm run convert:odkx -- <args>):
- *   npm run convert:odkx
- *   npm run convert:odkx -- --form <tableId>
- *   npm run convert:odkx -- --source <path-to-tables> [--clear]
+ * CLI / env (run from AnthroCollect/app: pnpm run convert:odkx <args>):
+ *   pnpm run convert:odkx
+ *   pnpm run convert:odkx --form <tableId>
+ *   pnpm run convert:odkx --source <path-to-tables> [--clear]
  *   ODKX_TABLES_DIR, ODKX_FORMS=comma-list
  *
  * Exports: convertForm, SchemaBuilder, UISchemaBuilder, etc. for tests or reuse.
@@ -1811,7 +1811,7 @@ Environment Variables:
   ODKX_FORMS             Comma-separated list of specific forms to convert
 
 Examples:
-  npm run convert:odkx
+  pnpm run convert:odkx
   node scripts/convert-odkx.js --clear
   node scripts/convert-odkx.js --form household
   node scripts/convert-odkx.js --source /path/to/tables
@@ -1950,8 +1950,8 @@ Examples:
     });
   }
 
-  console.log('\nNext: npm run validate:forms');
-  console.log('      npm run copy-forms (or npm run dev)');
+  console.log('\nNext: pnpm run validate:forms');
+  console.log('      pnpm run copy-forms (or pnpm run dev)');
 }
 
 if (process.argv[1] && path.resolve(fileURLToPath(import.meta.url)) === path.resolve(process.argv[1])) {
@@ -1967,4 +1967,3 @@ export {
   parseConditionAst,
   compileAstToRule,
 };
-

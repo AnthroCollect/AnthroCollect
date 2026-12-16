@@ -89,7 +89,7 @@ Pair with a free-text “other” field when the list includes `other`:
 
 ```powershell
 cd app
-npm run validate:forms
+pnpm run validate:forms
 ```
 
 ### Update options in an existing list
@@ -98,7 +98,7 @@ npm run validate:forms
 - **Add option:** add another `{ "const": "...", "title": "..." }` object to the `oneOf` array.
 - **Rename stored value:** change `const` only if you are prepared to migrate or accept old data showing as invalid; existing observations keep the old string.
 
-Always run `npm run validate:forms` after edits.
+Always run `pnpm run validate:forms` after edits.
 
 ### Remove an option or a whole list
 
@@ -111,7 +111,7 @@ Always run `npm run validate:forms` after edits.
 
 2. **Remove a list:** delete the `$defs` entry, then remove every `$ref` to that list from form schemas (search for `#/$defs/<list_name>`).
 
-3. Run `npm run validate:forms` — validation fails if any form still references a missing `$defs` name.
+3. Run `pnpm run validate:forms` — validation fails if any form still references a missing `$defs` name.
 
 ### Shared lists — deployment
 
@@ -119,7 +119,7 @@ Authoring schemas under `forms/` keep external `$ref` URIs (`forms/shared-choice
 
 The `copy-forms` and `build-zip` scripts **inline** referenced `$defs` into each bundled `schema.json` (rewritten to local `#/$defs/...`). After editing shared lists or form schemas:
 
-1. Run `npm run copy-forms` (dev) or `npm run build` (production bundle).
+1. Run `pnpm run copy-forms` (dev) or `pnpm run build` (production bundle).
 2. Re-sync / refresh the app bundle on device or ODE Desktop developer mirror.
 
 `shared-choice-defs.schema.json` is still copied at the bundle root for reference; per-form `schema.json` files in the built output are self-contained.
@@ -346,7 +346,7 @@ Example:
 1. Add the property with `x-dynamicEnum` in `schema.json` (see examples).
 2. Add a `Control` in `ui.json` with the correct `scope`.
 3. Ensure `query` matches an existing form type folder name under `forms/`.
-4. Validate schema JSON: `cd app && npm run validate:forms` (checks JSON Schema syntax; does not run the dynamic query on desktop mock unless observations exist).
+4. Validate schema JSON: `cd app && pnpm run validate:forms` (checks JSON Schema syntax; does not run the dynamic query on desktop mock unless observations exist).
 5. Test on device/emulator with real synced data.
 
 ### Update or remove a dynamic field
@@ -381,7 +381,7 @@ Need options from data already collected on the tablet?
 
 ## Checklist before opening a PR
 
-- [ ] `npm run validate:forms` passes (`cd app`)
+- [ ] `pnpm run validate:forms` passes (`cd app`)
 - [ ] Shared: new/changed `const` values documented for data team if exports depend on them
 - [ ] Dynamic: `query` form type exists; `params` keys match real `data.*` field names
 - [ ] Tested on device with representative observations (for dynamic fields)

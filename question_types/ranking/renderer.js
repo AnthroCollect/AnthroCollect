@@ -1,4 +1,4 @@
-/* Generated from renderer.entry.js — edit source and run npm run build:ranking-renderer */
+/* Generated from renderer.entry.js — edit source and run pnpm run build:ranking-renderer */
 
 
 // ../question_types/placeholder-photo-data-uri.js

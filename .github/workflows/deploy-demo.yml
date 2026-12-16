@@ -1,33 +1,36 @@
 name: Deploy to Demo Server
 
-# Trigger deployment on push to 'main' or 'dev' branches
-# - main: Production deployments (when code is merged to main)
-# - dev: Testing deployments (for testing before production)
+# Called by CI only after checks pass; deploys the same artifact, without rebuilding.
 on:
-  push:
-    branches:
-      - main
-      - dev
+  workflow_call:
+    secrets:
+      DEV_SYNK_URI:
+        required: true
+      DEV_SYNK_ADMIN:
+        required: true
+      DEV_SYNK_PASSWORD:
+        required: true
+
+permissions:
+  contents: read
+
+# Both branches share a demo server: do not interrupt an upload/switch in progress.
+concurrency:
+  group: demo-deployment
+  cancel-in-progress: false
 
 env:
-  ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION: true
   # https://github.com/OpenDataEnsemble/ode/pkgs/container/synkronus-cli
   # latest-pre-release tracks the newest ODE prerelease; use :latest after a stable release.
   SYNK_CLI_IMAGE: ghcr.io/opendataensemble/synkronus-cli:latest-pre-release
 
 jobs:
-  build:
-    uses: ./.github/workflows/build-app.yml
-
   deploy:
     name: Deploy App Bundle to Demo Server
     runs-on: ubuntu-latest
-    needs: build
+    timeout-minutes: 15
 
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
       - name: Install synk from ODE container image
         run: |
           docker pull "$SYNK_CLI_IMAGE"
@@ -38,7 +41,7 @@ jobs:
           synk version
 
       - name: Download app bundle artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: app-bundle
           path: app-bundles
@@ -53,6 +56,7 @@ jobs:
           fi
           echo "Bundle ready: $ZIP_FILE"
           echo "zip_file=$ZIP_FILE" >> $GITHUB_OUTPUT
+          unzip -t "$ZIP_FILE"
 
       - name: Check bundle size
         run: |

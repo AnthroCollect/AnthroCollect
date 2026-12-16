@@ -6,49 +6,28 @@ on:
   pull_request:
     branches: [main, dev]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  # Superseded PR checks can stop; push runs may be deploying and must finish.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 env:
-  ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION: true
   SYNK_CLI_IMAGE: ghcr.io/opendataensemble/synkronus-cli:latest-pre-release
 
 jobs:
-  lint:
-    name: Lint and Format Check
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '18'
-          cache: 'npm'
-          cache-dependency-path: app/package-lock.json
-
-      - name: Install dependencies
-        working-directory: ./app
-        run: npm ci
-
-      - name: Run ESLint
-        working-directory: ./app
-        run: npm run lint
-
-      - name: Check code formatting
-        working-directory: ./app
-        run: npx prettier --check "src/**/*.{js,jsx,json}" --config ../.prettierrc
-
   build:
-    name: Build
+    name: Check and build
     uses: ./.github/workflows/build-app.yml
 
   validate-deploy-pipeline:
     name: Validate deploy pipeline (synk + artifact)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs: build
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
       - name: Install synk from ODE container image
         run: |
           docker pull "$SYNK_CLI_IMAGE"
@@ -59,7 +38,7 @@ jobs:
           synk version
 
       - name: Download app bundle artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: app-bundle
           path: app-bundles
@@ -72,3 +51,14 @@ jobs:
             exit 1
           fi
           echo "Bundle ready: $ZIP_FILE"
+          unzip -t "$ZIP_FILE"
+
+  deploy:
+    name: Deploy checked bundle
+    if: github.event_name == 'push'
+    needs: [build, validate-deploy-pipeline]
+    uses: ./.github/workflows/deploy-demo.yml
+    secrets:
+      DEV_SYNK_URI: ${{ secrets.DEV_SYNK_URI }}
+      DEV_SYNK_ADMIN: ${{ secrets.DEV_SYNK_ADMIN }}
+      DEV_SYNK_PASSWORD: ${{ secrets.DEV_SYNK_PASSWORD }}

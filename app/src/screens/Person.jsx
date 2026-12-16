@@ -246,17 +246,31 @@ export default function Person({ formulusApi }) {
   };
 
   const getButtonOverrides = function (_person, _visits) {
-    const personSex = normalizePersonSex(_person);
     const overrides = [
       { form_id: 'p_consent', override: { order: 0, color: 'warning', icon: ThumbUpOffAltIcon } },
       { form_id: 'p_payment', override: { order: 1, color: 'warning', icon: WealthIcon } },
       { form_id: 'p_kinship', override: { order: 2, color: 'error', icon: GroupIcon } },
       { form_id: 'p_marital_repro_history', override: { order: 3, color: 'error', icon: WcIcon } },
-      { form_id: 'p_close_relationship', override: { order: 5, color: 'blue', icon: PeopleIcon, label: 'CLOSE RELATIONSHIP' } },
-      { form_id: 'p_perceived_social_support', override: { order: 6, color: 'blue', icon: PeopleIcon, label: 'PER. SOCIAL SUPPORT' } },
-      { form_id: 'p_valued_contributions', override: { order: 7, color: 'blue', icon: PeopleIcon, label: 'VALUED CONTRIBUTION' } },
-      { form_id: 'p_anthropometrics', override: { order: 9, color: 'blue', icon: ScaleIcon, label: 'ANTHROPOMETRICS' } },
-      { form_id: 'p_pathway_adulthood', override: { order: 8, color: 'blue', icon: PeopleIcon, label: 'PATHWAY ADULTHOOD' } },
+      {
+        form_id: 'p_close_relationship',
+        override: { order: 5, color: 'blue', icon: PeopleIcon, label: 'CLOSE RELATIONSHIP' },
+      },
+      {
+        form_id: 'p_perceived_social_support',
+        override: { order: 6, color: 'blue', icon: PeopleIcon, label: 'PER. SOCIAL SUPPORT' },
+      },
+      {
+        form_id: 'p_valued_contributions',
+        override: { order: 7, color: 'blue', icon: PeopleIcon, label: 'VALUED CONTRIBUTION' },
+      },
+      {
+        form_id: 'p_anthropometrics',
+        override: { order: 9, color: 'blue', icon: ScaleIcon, label: 'ANTHROPOMETRICS' },
+      },
+      {
+        form_id: 'p_pathway_adulthood',
+        override: { order: 8, color: 'blue', icon: PeopleIcon, label: 'PATHWAY ADULTHOOD' },
+      },
 
       {
         form_id: 'p_ranking',

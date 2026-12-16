@@ -3,13 +3,17 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=22 <23"
+  },
   "scripts": {
     "copy-forms": "node scripts/copy-forms.cjs",
     "copy-question-types": "node scripts/copy-question-types.cjs",
     "build:select-person-renderer": "node scripts/build-select-person-renderer.mjs",
     "build:ranking-renderer": "node scripts/build-ranking-renderer.mjs",
-    "dev": "npm run build:select-person-renderer && npm run build:ranking-renderer && npm run copy-forms && npm run copy-question-types && npx vite",
-    "build": "npm run build:select-person-renderer && npm run build:ranking-renderer && npm run copy-forms && npm run copy-question-types && vite build && npm run copy-build",
+    "dev": "pnpm run build:select-person-renderer && pnpm run build:ranking-renderer && pnpm run copy-forms && pnpm run copy-question-types && vite",
+    "build": "pnpm run build:select-person-renderer && pnpm run build:ranking-renderer && pnpm run copy-forms && pnpm run copy-question-types && vite build && pnpm run copy-build",
     "copy-build": "node scripts/copy-build.cjs",
     "zip": "node scripts/build-zip.cjs",
     "lint": "eslint src --ext js,jsx --report-unused-disable-directives --max-warnings 0",

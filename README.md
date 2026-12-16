@@ -1,12 +1,12 @@
 # AnthroCollect
 
-AnthroCollect is a data collection application under the Omo Valley Research project that makes data collection seamless. It is built on top of ODE (Open Data Ensemble) and provides a React-based interface for managing and collecting research data through structured forms.
+AnthroCollect is an ODE (Open Data Ensemble) custom application for anthropological research teams. Originally developed for the Omo Valley Research project, it provides a React-based interface for managing and collecting research data through structured forms.
 
 This project is a React app scaffolded with Vite, designed for seamless data collection workflows. It includes a build process to package the app and forms into a versioned zip file for deployment or distribution.
 
 ## Forms
 
-This repository contains **70 forms** converted from ODK-X format to Formulus-compatible JSON Schema. Each form consists of:
+This repository contains forms converted from ODK-X format to Formulus-compatible JSON Schema. Each form consists of:
 
 - `schema.json` - JSON Schema (draft-07) defining the data structure
 - `ui.json` - Formulus UI Schema defining the form layout and flow
@@ -27,9 +27,9 @@ Forms are organized in the `forms/` directory and include:
     - `utils/` - Utility functions including mock Formulus API and filter AST helpers
     - `extensions/helpers/queryHelpers.js` - Dynamic choice list loader for `x-dynamicEnum`
   - `scripts/` - Build and validation scripts
-    - `build-zip.js` - Creates versioned zip bundles
-    - `copy-forms.js` - Copies forms from root `/forms` to `app/public/forms` for dev/build
-    - `validate-forms.js` - Validates form schemas
+    - `build-zip.cjs` - Creates versioned zip bundles
+    - `copy-forms.cjs` - Copies forms from root `/forms` to `app/public/forms` for dev/build
+    - `validate-forms.cjs` - Validates form schemas
   - `public/forms/` - **Auto-generated** - Forms copied here automatically during dev/build (gitignored)
 - `forms/` - **Source of truth** for form schemas and UI definitions
   - Each form has `schema.json` (JSON Schema draft-07) and `ui.json` (Formulus UI schema)
@@ -41,15 +41,17 @@ Forms are organized in the `forms/` directory and include:
 
 ## Setup
 
+Use **Node.js 22** (`nvm use` from the repository root) and the pnpm version pinned in `app/package.json`. Enable the bundled Corepack shim with `corepack enable` before using pnpm. Run package commands from `app/`; commit `pnpm-lock.yaml` when dependencies change.
+
 1. Install dependencies:
    ```powershell
    cd app
-   npm install
+    pnpm install --frozen-lockfile
    ```
 
 2. Run the development server:
    ```powershell
-   npm run dev
+    pnpm run dev
    ```
    This automatically copies forms from `forms/` to `app/public/forms/` before starting the dev server.
    
@@ -57,14 +59,14 @@ Forms are organized in the `forms/` directory and include:
 
 3. Build the app:
    ```powershell
-   npm run build
+    pnpm run build
    ```
    This automatically copies forms from `forms/` to `app/public/forms/` before building.
    The built files will be placed in `app-bundles/app`.
 
 4. Validate form schemas:
    ```powershell
-   npm run validate:forms
+    pnpm run validate:forms
    ```
    This validates all form schemas in the `forms/` directory, checking:
    - JSON Schema syntax (draft-07)
@@ -75,26 +77,28 @@ Forms are organized in the `forms/` directory and include:
 
 5. Create a versioned zip file (includes built app and forms):
    ```powershell
-   # From the app/ folder, after running `npm run build`
-   npm run zip
+    # From the app/ folder, after running `pnpm run build`
+    pnpm run zip
    ```
-   This runs the Node script `scripts/build-zip.js`, which uses `adm-zip` to create a bundle that contains:
-   - `app/` (the built React app from `app-bundles/app`)
-   - `forms/` (copied from the top-level `forms` folder)
+    This runs the Node script `scripts/build-zip.cjs`, which uses `adm-zip` to create a bundle that contains:
+    - `app/` (the built React app from `app-bundles/app`)
+    - `app/forms/` (resolved schemas from the top-level `forms` folder)
+    - `app/question_types/` (custom renderers)
 
 ## Available Scripts
 
-- `npm run dev` - Start development server (automatically copies forms)
-- `npm run build` - Build the app for production (automatically copies forms)
-- `npm run copy-forms` - Manually copy forms from `forms/` to `app/public/forms/`
-- `npm run validate:forms` - Validate all form schemas
-- `npm run zip` - Create versioned zip bundle (requires build first)
-- `npm run lint` - Run ESLint
-- `npm run lint:fix` - Run ESLint with auto-fix
-- `npm run format` - Format code with Prettier
-- `npm run format:check` - Check code formatting
-- `npm run convert:odkx` - Convert ODK-X forms to Formulus format (requires omo repo)
-- `npm run clear:forms` - Clear all converted forms
+- `pnpm run dev` - Start development server (automatically copies forms)
+- `pnpm run build` - Build the app for production (automatically copies forms)
+- `pnpm run copy-forms` - Manually copy forms from `forms/` to `app/public/forms/`
+- `pnpm run validate:forms` - Validate all form schemas
+- `pnpm run zip` - Create versioned zip bundle (requires build first)
+- `pnpm run lint` - Run ESLint
+- `pnpm run lint:fix` - Run ESLint with auto-fix
+- `pnpm run format` - Format code with Prettier
+- `pnpm run format:check` - Check code formatting
+- `pnpm test` - Run automated tests
+- `pnpm run convert:odkx` - Convert ODK-X forms to Formulus format (requires omo repo)
+- `pnpm run clear:forms` - Clear all converted forms
 
 ## Converting Forms from ODK-X
 
@@ -103,18 +107,18 @@ If you need to re-convert forms from ODK-X source:
 1. Ensure the `omo` repository is available as a sibling directory (or specify a custom path)
 2. Run the conversion:
    ```bash
-   npm run convert:odkx
+    pnpm run convert:odkx
    # Or with custom source path:
    node scripts/convert-odkx.js --source "/path/to/odkx/tables"
    ```
 3. Validate converted forms:
    ```bash
-   npm run validate:forms
+    pnpm run validate:forms
    ```
 
 ## Form Validation
 
-Form schemas are automatically validated during CI/CD. The validation script (`app/scripts/validate-forms.js`) checks:
+Form schemas are automatically validated during CI/CD. The validation script (`app/scripts/validate-forms.cjs`) checks:
 
 - **JSON Schema syntax**: Validates against JSON Schema draft-07 specification
 - **Formulus UI format**: Ensures UI schemas follow the correct structure (Control, Label, Layout types, rules)
@@ -125,7 +129,7 @@ Form schemas are automatically validated during CI/CD. The validation script (`a
 To validate forms locally:
 ```powershell
 cd app
-npm run validate:forms
+pnpm run validate:forms
 ```
 
 ## Choice lists (form authors)
@@ -143,30 +147,24 @@ Indexes for fast filters: **`app/public/app.config.json`** (`observationIndexes`
 
 ## Local Development
 
-When running locally with `npm run dev`, the app uses a **mock Formulus API** that simulates the Formulus container environment. This allows you to develop and test the app without needing the actual Formulus React Native app.
+When running locally with `pnpm run dev`, the app uses a **mock Formulus API** that simulates the Formulus container environment. This allows you to develop and test the app without needing the actual Formulus React Native app.
 
 ### Form Explorer (Local Testing)
 
-To browse and test all 70 converted forms locally:
+To test forms locally:
 
 1. Start the development server:
    ```bash
    cd app
-   npm run dev
+    pnpm run dev
    ```
 
-2. Navigate to the Form Explorer:
+2. Open the application:
    ```
-   http://localhost:5173/#/forms
+    http://localhost:5173/
    ```
 
-3. Browse forms by category (Demographic Events, Household, Person, Other)
-
-4. Click any form to open it in the Form Viewer, which allows you to:
-   - Step through form questions one at a time
-   - See conditional logic in action
-   - Test form inputs and validation
-   - View progress through the form
+3. Use the household and person screens to open forms in the mock form player. For real Formplayer and custom-renderer compatibility, test the built bundle in ODE Desktop or Formulus too.
 
 ### Mock API Features
 
@@ -178,9 +176,9 @@ To browse and test all 70 converted forms locally:
 ### Working with Forms
 
 - Forms are stored in the root `forms/` directory (source of truth)
-- Forms are automatically copied to `app/public/forms/` during `npm run dev` or `npm run build`
+- Forms are automatically copied to `app/public/forms/` during `pnpm run dev` or `pnpm run build`
 - The `app/public/forms/` directory is gitignored (auto-generated)
-- To manually copy forms: `npm run copy-forms`
+- To manually copy forms: `pnpm run copy-forms`
 
 ### Clearing Mock Data
 
@@ -191,8 +189,8 @@ To clear all mock data (useful for testing):
 
 ## Notes
 
-- The zip script is implemented in `app/scripts/build-zip.js` and uses `adm-zip` via Node.js. Make sure Node dependencies are installed in `app/` (`npm install`).
-- Update the version in `app/package.json` to change the zip filename produced by `npm run zip`.
+- The zip script is implemented in `app/scripts/build-zip.cjs` and uses `adm-zip` via Node.js. Make sure Node dependencies are installed in `app/` (`pnpm install --frozen-lockfile`).
+- Update the version in `app/package.json` to change the zip filename produced by `pnpm run zip`.
 - Form validation runs automatically in CI/CD pipelines to catch schema errors before deployment.
 - Forms are automatically copied before dev/build - you don't need to manually copy them to `app/public/forms/`.
 
@@ -211,9 +209,11 @@ If you copy code from another React project or re-run a scaffolding tool, update
 
 The project includes GitHub Actions workflows (`.github/workflows/ci.yml`) that:
 - Run linting and format checks
+- Run automated tests
 - Validate form schemas
 - Build the application
 - Create versioned zip bundles
+- Deploy that same checked bundle on pushes to `main` and `dev` (requires demo-server secrets; see [CI_CD.md](CI_CD.md))
 
 Form validation is integrated into the CI pipeline to prevent invalid schemas from being merged.
 
@@ -224,7 +224,7 @@ Form validation is integrated into the CI pipeline to prevent invalid schemas fr
   - `schema.json` - JSON Schema (draft-07) defining the form structure
   - `ui.json` - Formulus UI schema defining the form layout
   - Forms are automatically copied to `app/public/forms/` during dev/build
-- **Validation**: Run `npm run validate:forms` after making form changes to ensure they're valid.
+- **Validation**: Run `pnpm run validate:forms` after making form changes to ensure they're valid.
 - **Mock API**: The mock Formulus API (`app/src/utils/mockFormulusApi.js`) uses SQLite for realistic database behavior. You can extend it to add more mock functionality if needed.
 
 ---

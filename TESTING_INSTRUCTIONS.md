@@ -6,7 +6,7 @@
 2. **Extension files present** in the bundle:
    ```powershell
    cd AnthroCollect/app
-   npm run copy-forms
+   pnpm run copy-forms
    ```
 3. **`app/public/app.config.json`** included in the zip (contains `observationIndexes` for Formulus).
 
@@ -140,7 +140,7 @@ FormplayerModal: Extensions loaded successfully { functionsCount: ..., renderers
 
 ```powershell
 cd app
-npm test -- --run src/queries/observationQueryRegistry.test.js
+pnpm test src/queries/observationQueryRegistry.test.js
 ```
 
 ## Next steps after testing

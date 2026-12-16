@@ -81,7 +81,7 @@ After adding or changing indexes, **re-sync the app bundle** on device so Formul
 
 ```powershell
 cd app
-npm test -- --run src/queries/
+pnpm test src/queries/
 ```
 
 Registry behavior (including `buildDynamicChoiceFilter` and form-type aliases) is covered in `observationQueryRegistry.test.js`.

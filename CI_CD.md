@@ -1,191 +1,68 @@
-# CI/CD Pipeline Documentation
+# CI/CD
 
-This document describes the Continuous Integration and Continuous Deployment (CI/CD) pipeline for the AnthroCollect.
+## Pipeline
 
-## Overview
+CI runs on pushes and pull requests to `main` and `dev`:
 
-The CI/CD pipeline consists of three GitHub Actions workflows that automate code quality checks, application building, and deployment to the demo server. CI runs on every push and pull request to `main` and `dev`; it includes a **validate deploy pipeline** job so that when a PR passes, the same bundle and `synk` install path used for deployment are already validated—reducing deploy failures after merge.
-
-## Workflows
-
-### 1. CI Workflow (`.github/workflows/ci.yml`)
-
-**Trigger:** Runs on push and pull requests to `main` and `dev` branches.
-
-**Purpose:** Ensures code quality, buildability, and deploy-pipeline readiness before merging. When CI passes on a PR, the same build and `synk` install path used for deployment are validated.
-
-**Jobs:**
-
-- **Lint Job**
-  - Runs ESLint to check code quality
-  - Validates code formatting with Prettier
-  - Uses Node.js 18 with npm caching for faster execution
-
-- **Build Job**
-  - Calls the reusable `build-app.yml` workflow
-  - Validates form schemas, builds the application, and creates a versioned zip bundle
-
-- **Validate deploy pipeline Job**
-  - Runs after Build; ensures the deployment path is valid before merge
-  - Pulls `synk` from the [ODE GHCR image](https://github.com/OpenDataEnsemble/ode/pkgs/container/synkronus-cli) (`SYNK_CLI_IMAGE` in workflow env)
-  - Downloads the app-bundle artifact from the build job
-  - Verifies the zip bundle exists and is valid
-  - Does not run the actual deploy (no secrets); when this job passes, the bundle and CLI install path are ready for deployment on merge
-
-### 2. Build Workflow (`.github/workflows/build-app.yml`)
-
-**Trigger:** Called as a reusable workflow from other workflows.
-
-**Purpose:** Centralized build process that validates, builds, and packages the application.
-
-**Steps:**
-
-1. **Setup:** Checks out code and configures Node.js 18 with npm caching
-2. **Dependencies:** Installs npm dependencies using `npm ci` for reproducible builds
-3. **Validation:** Validates all form schemas (`schema.json` and `ui.json`) in the `forms/` directory
-4. **Build:** Compiles the React application using Vite
-5. **Verification:** Confirms build output exists in `app-bundles/app/`
-6. **Packaging:** Creates a versioned zip bundle containing the built app and forms
-7. **Artifact Upload:** Uploads the zip bundle as a GitHub Actions artifact (retention: 1 day)
-
-**Output:** Provides the zip bundle path as a workflow output for use in dependent workflows.
-
-### 3. Deploy Workflow (`.github/workflows/deploy-demo.yml`)
-
-**Trigger:** Runs on push to `main` or `demo` branches.
-
-**Purpose:** Automatically deploys the application to the demo server after successful build.
-
-**Jobs:**
-
-- **Build Job:** Calls the reusable `build-app.yml` workflow to create the app bundle
-
-- **Deploy Job:** Executes the deployment process
-  1. **Install synk:** Pulls the ODE GHCR image (`SYNK_CLI_IMAGE`, default `latest-pre-release`)
-  2. **Artifact Download:** Downloads the zip bundle artifact from the build job
-  3. **Bundle Verification:** Confirms the zip file exists and is valid
-  4. **Authentication:** `synk login -u … --password …`
-  5. **Upload:** Uploads the app bundle using `synk app-bundle upload`
-  6. **Activation:** `synk app-bundle switch <version>` (version parsed from upload output)
-  7. **Verification:** Optionally checks deployment status
-  8. **Summary:** Displays deployment completion details
-
-**Key Implementation Details:**
-
-- **CLI image:** Set `SYNK_CLI_IMAGE` in `.github/workflows/ci.yml` and `deploy-demo.yml` (see [synkronus-cli package](https://github.com/OpenDataEnsemble/ode/pkgs/container/synkronus-cli))
-- **Configuration File:** YAML config stores API URL and auth token between commands in the same job
-- **Secrets:** Requires the following GitHub Secrets:
-  - `DEV_SYNK_URI`: Synkronus server API URL
-  - `DEV_SYNK_ADMIN`: Synkronus username
-  - `DEV_SYNK_PASSWORD`: Synkronus password
-
-## Workflow Dependencies
-
-```
-┌─────────────────────────────────┐
-│           CI.yml                 │
-│                                  │
-│  ┌────────┐                      │
-│  │  Lint  │                      │
-│  └────────┘                      │
-│  ┌────────┐                      │
-│  │ Build  │─┼──┐                 │
-│  └────────┘ │  │                 │
-│  ┌────────────────────────────┐ │
-│  │ Validate deploy pipeline   │ │
-│  │ (needs: Build)             │─┼──┐
-│  └────────────────────────────┘ │  │
-└─────────────────────────────────┘  │
-                                     │
-                                     ▼
-                             ┌───────────────┐
-                             │ build-app.yml │
-                             │ (reusable)    │
-                             └───────────────┘
-                                     │
-                                     │
-┌────────────────────────────────────┴──────┐
-│            deploy-demo.yml                  │
-│                                            │
-│  ┌──────────┐  ┌────────────────────────────┐ │
-│  │  Build   │─▶│ Deploy (synk upload/switch)  │ │
-│  └──────────┘  └────────────────────────────┘ │
-└────────────────────────────────────────────┘
+```text
+build-app.yml (one install: lint → format → tests → form validation → build → zip)
+  → validate-deploy-pipeline (synk install smoke test + ZIP integrity check)
+    → deploy-demo.yml (pushes only; uses the same artifact, no rebuild)
 ```
 
-## Branch Strategy
+- `.github/workflows/ci.yml` orchestrates the pipeline. PRs never receive deployment secrets or deploy.
+- `.github/workflows/build-app.yml` is reusable and installs the pnpm version pinned in `app/package.json`, uses Node 22 from `.nvmrc`, and caches the pnpm store using `app/pnpm-lock.yaml`. Installation uses `--frozen-lockfile`.
+- `.github/workflows/deploy-demo.yml` is reusable and called only after CI passes on a push. Both `main` and `dev` deploy to the configured demo server, as before. There is no separate `demo` branch trigger.
+- Deployments share a concurrency group so uploads/activations do not overlap. PR checks are cancelled when superseded; push runs are not interrupted because they may be deploying.
+- All workflows use read-only repository permissions and bounded job timeouts.
 
-- **`main` branch:** Production deployments
-  - Triggers CI workflow on push/PR
-  - Triggers deployment workflow on push
+## Bundle artifact
 
-- **`dev` branch:** Development testing
-  - Triggers CI workflow on push/PR
-  - Does not trigger deployment
+`app-bundle` contains `app-bundles/bundle-v<package version>.zip`. The ZIP contains the built app under `app/`, resolved forms under `app/forms/`, and custom question types under `app/question_types/`.
 
-- **`demo` branch:** Demo server testing
-  - Triggers deployment workflow on push
-  - Allows testing deployments before merging to `main`
+Artifacts are retained for one day. Artifact compression is disabled because the bundle is already compressed. Missing bundles fail upload, and `unzip -t` checks ZIP integrity before deployment. This does not replace Synkronus semantic validation or device testing.
 
-## Artifacts
+## Deployment setup
 
-- **App Bundle:** Versioned zip file (e.g., `bundle-v1.0.6.zip`) containing:
-  - Built React application (`app/`)
-  - Form schemas and UI definitions (`forms/`)
-  - Required configuration files
+Configure these repository secrets:
 
-- **Retention:** Artifacts are retained for 1 day to minimize storage usage while allowing deployment jobs to access them.
+| Secret | Purpose |
+| --- | --- |
+| `DEV_SYNK_URI` | Synkronus server API URL |
+| `DEV_SYNK_ADMIN` | Synkronus username |
+| `DEV_SYNK_PASSWORD` | Synkronus password |
 
-## Local Testing
+CI and deployment extract `synk` from the public image `ghcr.io/opendataensemble/synkronus-cli:latest-pre-release`. Keep `SYNK_CLI_IMAGE` aligned in both workflows. The prerelease tag is mutable; reproducible CLI version pinning remains a follow-up.
 
-To test the CI/CD process locally:
+Deployment authenticates with `synk login --password`, uploads the artifact with `synk app-bundle upload`, parses its version, then activates it with `synk app-bundle switch`. No deployment is performed by the PR smoke test.
 
-1. **Build and validate:**
-   ```bash
-   cd app
-   npm ci
-   npm run validate:forms
-   npm run build
-   npm run zip
-   ```
+**Public forks:** quality checks and bundle creation need no server secrets. Fork maintainers should configure their own server secrets before pushing to `main`/`dev`, or remove the `deploy` job from `ci.yml` to disable automatic deployment. Never commit credentials.
 
-2. **Test deployment script:**
-   ```bash
-   # From project root
-   ./test-deployment.sh
-   ```
+## Local checks
 
-## Troubleshooting
+Use Node 22 (`nvm use` at repository root), then:
 
-### Build Failures
+```bash
+corepack enable
+cd app
+pnpm install --frozen-lockfile
+pnpm run lint
+pnpm run format:check
+pnpm test
+pnpm run validate:forms
+pnpm run build
+pnpm run zip
+```
 
-- **Form validation errors:** Check form schemas in `forms/` directory using `npm run validate:forms`
-- **Build errors:** Verify all dependencies are installed and Node.js version matches (18.x)
-- **Zip creation errors:** Ensure `app-bundles/app/` exists after build
+From the repository root, `./test-deployment.sh` checks the container-based CLI installation and optionally prompts before login. It does not upload or activate a bundle.
 
-### Deployment Failures
+## Maintenance and troubleshooting
 
-- **Authentication errors:** Verify GitHub Secrets (`DEV_SYNK_URI`, `DEV_SYNK_ADMIN`, `DEV_SYNK_PASSWORD`) are correctly configured
-- **Upload errors:** Check network connectivity and server availability
-- **Activation errors:** Verify the uploaded bundle version exists on the server; the workflow parses the version from the upload output and runs `synk app-bundle switch <version>`
-
-### Common Issues
-
-- **Artifact not found:** Ensure the build job completes successfully before deployment (or before the validate-deploy-pipeline job in CI)
-- **synk install failures:** Check that `docker pull` of `SYNK_CLI_IMAGE` succeeds (public [GHCR package](https://github.com/OpenDataEnsemble/ode/pkgs/container/synkronus-cli))
-- **Login failures:** Image must include `synk login --password`; use `latest-pre-release` or a newer tag
-
-## Security Considerations
-
-- All sensitive credentials are stored as GitHub Secrets and never exposed in logs
-- Use `synk login --password` with secrets in CI; avoid echoing passwords in workflow scripts
-- Artifacts are automatically cleaned up after 1 day to minimize exposure
-
-## Maintenance
-
-- **Updating Node.js version:** Update `node-version` in all workflow files
-- **Adding new validation steps:** Add steps to `build-app.yml` before the build step
-- **Validate deploy pipeline:** The job in `ci.yml` (pull synk image, download artifact, verify zip) mirrors what deploy uses; keep `SYNK_CLI_IMAGE` in sync across workflows
-- **Modifying deployment process:** Update the deploy job in `deploy-demo.yml`
-- **Changing branch triggers:** Modify the `on:` section in respective workflow files
-
+- Commit `app/pnpm-lock.yaml` with dependency changes. Do not generate an npm lockfile.
+- Update `.nvmrc` and `app/package.json` engines together when changing Node versions.
+- Change `packageManager` in `app/package.json` when updating pnpm; CI reads it automatically.
+- Build failures: run the local checks above. Form sources live in `forms/`, not generated `app/public/forms/`.
+- Artifact failures: inspect the build job and confirm `pnpm run zip` created the expected file.
+- CLI failures: check the public GHCR image and its support for `synk login --password`.
+- Authentication failures: verify the three server secrets. Upload/activation failures require checking server reachability and CLI output.
+- Workflow checks can be run with `actionlint`; live GitHub artifact transfer and authenticated deployment still need a GitHub Actions run.

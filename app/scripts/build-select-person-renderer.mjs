@@ -23,7 +23,7 @@ await esbuild.build({
   nodePaths: [path.join(appRoot, 'node_modules')],
   logLevel: 'info',
   banner: {
-    js: '/* Generated from renderer.entry.js — edit source and run npm run build:select-person-renderer */\n',
+    js: '/* Generated from renderer.entry.js — edit source and run pnpm run build:select-person-renderer */\n',
   },
 });
 

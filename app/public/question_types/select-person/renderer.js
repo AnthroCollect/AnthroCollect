@@ -1,7 +1,7 @@
-/* Generated from renderer.entry.js — edit source and run npm run build:select-person-renderer */
+/* Generated from renderer.entry.js — edit source and run pnpm run build:select-person-renderer */
 
 
-// node_modules/fuse.js/dist/fuse.mjs
+// node_modules/.pnpm/fuse.js@7.1.0/node_modules/fuse.js/dist/fuse.mjs
 function isArray(value) {
   return !Array.isArray ? getTag(value) === "[object Array]" : Array.isArray(value);
 }
@@ -1367,20 +1367,9 @@ function personPhotoFilenameBasename(person) {
 
 // src/data/canonicalVillages.js
 var CANONICAL_VILLAGES = [
-  { value: "kopria", label: "Kopria (Nyangatom)" },
-  { value: "nakebe", label: "Nakeb\xE9 (Nyangatom)" },
-  { value: "lorenkacho", label: "Lorenkacho/Karmemas (Nyangatom)" },
-  { value: "chare", label: "Chare (Nyangatom)" },
-  { value: "kuchuro", label: "Kuchuro (Kwegu)" },
-  { value: "galgida", label: "Galgida (Kwegu)" },
-  { value: "chalaga", label: "Chalaga (Kwegu)" },
-  { value: "dus", label: "Dus (Kara)" },
-  { value: "korcho", label: "Korcho (Kara)" },
-  { value: "labuk", label: "Labuk(Kara)" },
-  { value: "magalo", label: "Magalo (Hamar)" },
-  { value: "dile_baino", label: "Dile baino (Hamar)" },
-  { value: "bida", label: "Bida (Hamar)" },
-  { value: "zelekata", label: "Zelekata (Hamar)" }
+  { value: "village1", label: "Village 1" },
+  { value: "village2", label: "Village 2" },
+  { value: "village3", label: "Village 3" }
 ];
 
 // ../question_types/select-person/renderer.entry.js

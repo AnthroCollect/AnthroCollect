@@ -24,7 +24,7 @@ await esbuild.build({
   logLevel: 'info',
   loader: { '.js': 'jsx' },
   banner: {
-    js: '/* Generated from renderer.entry.js — edit source and run npm run build:ranking-renderer */\n',
+    js: '/* Generated from renderer.entry.js — edit source and run pnpm run build:ranking-renderer */\n',
   },
 });
 
