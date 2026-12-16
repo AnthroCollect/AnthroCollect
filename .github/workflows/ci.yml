@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  # Superseded PR checks can stop; push runs may be deploying and must finish.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  SYNK_CLI_IMAGE: ghcr.io/opendataensemble/synkronus-cli:latest-pre-release
+
+jobs:
+  build:
+    name: Check and build
+    uses: ./.github/workflows/build-app.yml
+
+  validate-deploy-pipeline:
+    name: Validate deploy pipeline (synk + artifact)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: build
+    steps:
+      - name: Install synk from ODE container image
+        run: |
+          docker pull "$SYNK_CLI_IMAGE"
+          cid=$(docker create "$SYNK_CLI_IMAGE")
+          docker cp "$cid:/usr/local/bin/synk" /usr/local/bin/synk
+          docker rm "$cid"
+          chmod +x /usr/local/bin/synk
+          synk version
+
+      - name: Download app bundle artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: app-bundle
+          path: app-bundles
+
+      - name: Verify zip bundle
+        run: |
+          ZIP_FILE=$(ls app-bundles/bundle-v*.zip 2>/dev/null | head -1)
+          if [ -z "$ZIP_FILE" ] || [ ! -f "$ZIP_FILE" ]; then
+            echo "Error: Zip bundle not found!"
+            exit 1
+          fi
+          echo "Bundle ready: $ZIP_FILE"
+          unzip -t "$ZIP_FILE"
+
+  deploy:
+    name: Deploy checked bundle
+    if: github.event_name == 'push'
+    needs: [build, validate-deploy-pipeline]
+    uses: ./.github/workflows/deploy-demo.yml
+    secrets:
+      SYNK_URI: ${{ secrets.SYNK_URI }}
+      SYNK_USER: ${{ secrets.SYNK_USER }}
+      SYNK_PASSWORD: ${{ secrets.SYNK_PASSWORD }}
